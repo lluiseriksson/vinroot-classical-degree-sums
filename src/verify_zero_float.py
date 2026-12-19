@@ -148,6 +148,8 @@ def verify_all_families() -> dict:
                 c_so_num = q ** 6 + q ** 4 - q ** 2 + 1
                 c_so_den = (q ** 2) * (q ** 2 - 2) * (q ** 2 + 1)
                 assert s_on * c_so_den <= (q ** (n * n + n)) * c_so_num, ("On_cso", n, q)
+                if q >= 3:
+                    assert s_on < (q ** (n * n + n - 1)) * (q + 1), ("On_lin", n, q)
             counts["O_n_all_q"] += 1
 
             # Even sum E_n(q) analytic constant check
@@ -187,7 +189,8 @@ def verify_all_families() -> dict:
                 assert rhs_go < ub_go, (key, n, q)
                 if n >= 2:
                     sharp_go = (q ** (n * n - 1)) * ((q + 1) ** 2)
-                    assert rhs_go < sharp_go <= ub_go, (key + "_sharp", n, q)
+                    lin_go = (q ** (n * n)) * (q + 1)
+                    assert rhs_go < lin_go < sharp_go <= ub_go, (key + "_sharp", n, q)
                     c_go_num = (q - 1) * (q + 1) * (q ** 3 + q ** 2 - q + 1)
                     c_go_den = (q ** 3) * (q ** 2 - 2)
                     assert rhs_go * c_go_den <= (q ** (n * n + 1)) * c_go_num, (key + "_cgo", n, q)
@@ -203,6 +206,7 @@ def verify_all_families() -> dict:
                 ub_so4l = (q ** (n * n - n)) * ((q + 1) ** n)
                 sharp_so4l = (q ** (n * n - 1)) * (q + 1)
                 assert s_so4l < sharp_so4l < ub_so4l, ("SO4l", n, q)
+                assert (q - 1) * s_so4l < q ** (n * n + 1) - q ** (n * n - 1), ("GO_4l", n, q)
                 counts["SO_4l"] += 1
 
             if (n, q) in [(1, 3), (1, 5), (2, 3), (2, 5), (3, 3), (3, 5), (4, 3), (4, 5)]:
@@ -346,10 +350,13 @@ def main() -> int:
     fam_res = verify_all_families()
     mat_res = verify_small_groups_by_matrix_enum()
 
-    # Exact polynomial positivity certificates in u = q - 2
+    # Exact polynomial positivity certificates in u = q - 2 and v = q - 3
     so_coeffs = [13, 92, 122, 70, 19, 2]
     even_coeffs = [22, 116, 144, 78, 20, 2]
     go_coeffs = [3, 25, 26, 9, 1]
+    even_v_coeffs = [34, 72, 44, 11, 1]
+    so_v_coeffs = [38, 154, 152, 65, 13, 1]
+    go_n3_v_coeffs = [52, 404, 558, 335, 103, 16, 1]
     for q in range(2, 200):
         u = q - 2
         lhs_so = 2 * q ** 5 - q ** 4 - 2 * q ** 3 - 2 * q ** 2 - 4 * q - 3
@@ -367,6 +374,20 @@ def main() -> int:
         rhs_go_full = sum(c * (u ** i) for i, c in enumerate(go_coeffs))
         assert lhs_go_full == rhs_go_full and lhs_go_full > 0
 
+        if q >= 3:
+            v = q - 3
+            lhs_ev_v = q ** 4 - q ** 3 - q ** 2 - 3 * q - 2
+            rhs_ev_v = sum(c * (v ** i) for i, c in enumerate(even_v_coeffs))
+            assert lhs_ev_v == rhs_ev_v and lhs_ev_v > 0
+
+            lhs_so_v = q ** 5 - 2 * q ** 4 - q ** 3 - q ** 2 - 2 * q - 1
+            rhs_so_v = sum(c * (v ** i) for i, c in enumerate(so_v_coeffs))
+            assert lhs_so_v == rhs_so_v and lhs_so_v > 0
+
+            lhs_go_v = q ** 6 - 2 * q ** 5 - 2 * q ** 4 - q ** 3 - q + 1
+            rhs_go_v = sum(c * (v ** i) for i, c in enumerate(go_n3_v_coeffs))
+            assert lhs_go_v == rhs_go_v and lhs_go_v > 0
+
     out = {
         "n_max": N_MAX,
         "all_q": ALL_Q,
@@ -375,7 +396,8 @@ def main() -> int:
         "families": fam_res["counts"],
         "sample_rows": fam_res["sample_rows"],
         "matrix_enumeration": mat_res,
-        "poly_checks_q_range": [2, 199],
+        "poly_checks_u_range": [2, 199],
+        "poly_checks_v_range": [3, 199],
     }
 
     out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results_summary.json")

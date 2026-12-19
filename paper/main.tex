@@ -27,6 +27,7 @@
 \newcommand{\FF}{\mathbb{F}}
 \newcommand{\GL}{\operatorname{GL}}
 \newcommand{\GU}{\operatorname{U}}
+\newcommand{\Sp}{\operatorname{Sp}}
 \newcommand{\GSp}{\operatorname{GSp}}
 \newcommand{\GO}{\operatorname{GO}}
 \newcommand{\SO}{\operatorname{SO}}
@@ -35,7 +36,7 @@
 \newcommand{\bG}{\mathbf{G}}
 \newcommand{\qbin}[3]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{#3}}
 
-\title[Vinroot's Upper Bound for Classical Groups]{Vinroot's Character Degree Sum Upper Bound\\ for Connected Classical Groups with Connected Center}
+\title[Uniform Bounds and Even Characteristic for Vinroot's Conjecture]{Uniform Rank-Independent Upper Bounds and Even-Characteristic Extensions for Vinroot's Character Degree Sum Conjecture}
 
 \author{Lluis Eriksson}
 \date{December 19, 2026}
@@ -43,11 +44,11 @@
 \begin{document}
 
 \begin{abstract}
-Let $\bG$ be a connected reductive group over $\overline{\FF}_q$ with connected center, defined over $\FF_q$, of dimension $d$ and rank $r$, and let $S(G) = \sum_{\chi \in \Irr(G)} \chi(1)$ denote the sum of the degrees of the complex irreducible characters of a finite group $G$. In 2010, C.~R.~Vinroot proved the lower bound $S(\bG(\FF_q)) \ge q^{(d-r)/2}(q-1)^r$ for all connected reductive groups with connected center, established the weaker upper bound $S(\bG(\FF_q)) \le (q+1)^{(d+r)/2}$ for connected classical groups with connected center (in odd characteristic for the symplectic and orthogonal families), and conjectured that $S(\bG(\FF_q)) \le q^{(d-r)/2}(q+1)^r$ holds in full generality. While the cases $\GL(n,\FF_q)$, $\GU(n,\FF_{q^2})$, and $\GSp(2n,\FF_q)$ ($q$ odd) were verified in Vinroot's paper, the orthogonal families $\SO(2n+1,\FF_q)$ and $\GO^{\pm,\circ}(2n,\FF_q)$ ($q$ odd) were explicitly left open.
+Let $\bG$ be a connected reductive algebraic group over $\overline{\FF}_q$ with connected center, defined over $\FF_q$, of dimension $d$ and rank $r$, and let $S(G) = \sum_{\chi \in \Irr(G)} \chi(1)$ denote the sum of the degrees of the complex irreducible characters of a finite group $G$. In 2010, C.~R.~Vinroot proved $S(\bG(\FF_q)) \ge q^{(d-r)/2}(q-1)^r$ in general and conjectured the symmetric upper bound $S(\bG(\FF_q)) \le q^{(d-r)/2}(q+1)^r$ (Conjecture~7.1). In 2011, F.~Jiang and C.~R.~Vinroot resolved this conjecture for connected classical groups with connected center in odd characteristic using rank-dependent bounds of the form $O_n(q) \le q^{n^2+n}(1+q^{-2})^n$ and $E_n(q) \le q^{n^2}(1+q^{-2})^n$ (or $2q^{n^2-1}(1+q^{-2})^n$).
 
-We prove Vinroot's conjectured upper bound unconditionally for all five families of connected classical groups with connected center covered by exact character degree sum formulas: $\GL(n,\FF_q)$ and $\GU(n,\FF_{q^2})$ for all $n \ge 1$ and all prime powers $q \ge 2$, and $\GSp(2n,\FF_q)$, $\SO(2n+1,\FF_q)$, and $\GO^{\pm,\circ}(2n,\FF_q)$ for all $n \ge 1$ and all odd prime powers $q \ge 3$. The proof relies on a self-contained elementary $q$-binomial inequality combined with Gaussian geometric tail bounds, yielding sharper uniform rank-two upper bounds $S(\SO(2n+1,\FF_q)) < q^{n^2+n-2}(q+1)^2$ and $S(\GO^{\pm,\circ}(2n,\FF_q)) < q^{n^2-1}(q+1)^2$ for all $n \ge 2$ and odd $q \ge 3$. We also classify all equality cases (equality holds if and only if $G = \GU(1,\FF_{q^2})$), deduce the conjectured bound for the disconnected-center groups $\SO^{\pm}(4l,\FF_q)$ ($l \ge 1$, $q$ odd), and determine exact second-order asymptotics as $q \to \infty$ for fixed $n$. The even-$q$ symplectic and orthogonal cases and the exceptional reductive groups remain open.
+This paper makes two contributions building on that work. First, via an elementary uniform $q$-binomial inequality and Gaussian geometric tail bounds, we eliminate the rank dependence from the multiplicative constants across all five classical families: for every $n \ge 1$ and every odd prime power $q \ge 3$, we prove $S(\SO(2n+1,\FF_q)) \le q^{n^2+n} C_{\mathrm{SO}}(q) < q^{n^2+n-1}(q+1)$ (with relative error $O(q^{-2})$ uniformly in $n$); for every $n \ge 2$ and odd $q \ge 3$, we prove $S(\GO^{\pm,\circ}(2n,\FF_q)) < q^{n^2}(q+1)$ (and $< q^{4l^2+1}(1-q^{-2})$ when $n = 2l$ is even); and the weaker quadratic bounds $O_n(q) < q^{n^2+n-2}(q+1)^2$ and $R^{\pm}(n,q) < q^{n^2-1}(q+1)^2$ hold for all $n \ge 2$ and all integers $q \ge 2$. Second, using coefficientwise comparisons of characteristic-two and odd-characteristic involution generating functions due to Vinroot and to Fulman, Guralnick, and Stanton, we extend the same conjectured upper bound and rank-independent bounds to the even-characteristic classical groups $\Sp(2n,\FF_q)$, $\GSp(2n,\FF_q)$, and $\GO^{\pm,\circ}(2n,\FF_q)$ for all $n \ge 1$ and all even prime powers $q \ge 2$. We also classify upper-bound equality within these families (attained solely by $\GU(1,\FF_{q^2})$), deduce a rank-one bound for the disconnected-center groups $\SO^{\pm}(4l,\FF_q)$, and establish corrected fixed-$n$ second-order asymptotic expansions as $q \to \infty$ for $O_n(q)$, $E_n(q)$, $S(\Ort^{\pm}(2n,\FF_q))$, and the upper reduction bound $R^{\pm}(n,q)$.
 
-All main theorems in the paper are proved analytically. As independent secondary corroboration, the algebraic core (all 29 declarations listed in Table~\ref{tab:lean}) is formalized unconditionally for arbitrary natural-number parameters in Pure-\texttt{Init} Lean~4.36.0 with zero Mathlib dependencies and independently re-checked from scratch by \texttt{leanchecker} (fresh mode); exact integer/rational verification scripts check all formulas over $n \le 15$ and 15 small concrete matrix groups, and a 50-decimal-place \texttt{mpmath} script provides a non-proof numerical cross-check of the rational bounding constants.
+All main results are proved analytically, taking as given the cited exact character degree sum formulas, generating functions, total-orthogonality theorems, and Clifford-theoretic upper reduction lemma for $\GO^{\pm,\circ}(2n,\FF_q)$. Secondary computational corroboration consists of a pure-integer/rational verifier, a 50-decimal-place \texttt{mpmath} numerical cross-check (explicitly non-proof), a SymPy/LaTeX parity checker covering every shifted polynomial certificate in Lemma~\ref{lem:rat}, and a Pure-\texttt{Init} Lean~4.36.0 formalization of 35 arithmetic theorems (available at the public MIT repository cited in Appendix~\ref{app:verif}).
 \end{abstract}
 
 \maketitle
@@ -58,125 +59,154 @@ For a finite group $G$, let
 \[
   S(G) := \sum_{\chi \in \Irr(G)} \chi(1)
 \]
-denote the sum of the degrees of all irreducible complex characters of $G$. Bounds for $S(\bG(\FF_q))$, where $\bG$ is a connected reductive algebraic group defined over a finite field $\FF_q$, arise naturally in arithmetic sieving \cite{Ko08} and in the study of Frobenius-Schur indicators and models of classical groups \cite{Go83,Go85,Kl83,ThVi07,Vi05}.
+denote the sum of the degrees of all complex irreducible characters of $G$. Bounds for $S(\bG(\FF_q))$, where $\bG$ is a connected reductive algebraic group defined over a finite field $\FF_q$, arise in arithmetic sieving \cite{Ko08} and in the theory of Frobenius-Schur indicators and models of classical groups \cite{Go83,Go85,Kl83,ThVi07,Vi05}.
 
-Let $\bG$ be a connected reductive group over $\overline{\FF}_q$ with connected center, defined over $\FF_q$, of dimension $d = \dim(\bG)$ and rank $r$. In \cite[Proposition~7.1]{Vi10}, C.~R.~Vinroot used the multiplicity-freeness of the Gelfand-Graev character to prove the universal lower bound
+Let $\bG$ be a connected reductive group over $\overline{\FF}_q$ with connected center, defined over $\FF_q$, of dimension $d = \dim(\bG)$ and (absolute algebraic) rank $r$. By \cite[Proposition~7.1]{Vi10}, the multiplicity-freeness of the Gelfand-Graev character yields the universal lower bound
 \begin{equation}\label{eq:vin-lb}
   q^{(d-r)/2}(q-1)^r \le S(\bG(\FF_q))
 \end{equation}
-for every prime power $q$. In \cite[Theorem~6.2]{Vi10}, Vinroot also proved the upper bound $S(\bG(\FF_q)) \le (q+1)^{(d+r)/2}$ for all connected classical groups with connected center (requiring $q$ odd for $\GSp(2n,\FF_q)$, $\SO(2n+1,\FF_q)$, and $\GO^{\pm,\circ}(2n,\FF_q)$), sharpening an earlier bound of Kowalski \cite[Proposition~5.5]{Ko08} by removing the Weyl group factor $|W|$.
-
-In Section~7 of \cite{Vi10}, Vinroot formulated the following symmetric conjecture.
-
-\medskip
-\noindent\textbf{Conjecture (Vinroot \cite[Section~7, Conjecture~7.2]{Vi10}).}
-\emph{Let $\bG$ be a connected reductive group over $\overline{\FF}_q$ with connected center, defined over $\FF_q$, of dimension $d$ and rank $r$. Then}
+for every prime power $q$ (including powers of $2$). For upper bounds, Kowalski \cite[Proposition~5.5]{Ko08} proved that if $\bG$ is a \emph{split} connected reductive group with connected center and Weyl group $W$, then
+\[
+  S(\bG(\FF_q)) \le \Bigl(1 + \frac{2r|W|}{q-1}\Bigr) q^{(d+r)/2}
+\]
+(or the analogous bound in terms of the leading $q$-power; in particular carrying the factor $1 + \frac{2r|W|}{q-1}$). Vinroot \cite[Theorem~6.1]{Vi10} showed that for connected classical groups with connected center in odd characteristic, $S(\bG(\FF_q)) \le (q+1)^{(d+r)/2}$, removing the extra multiplicative factor depending on $|W|$. In \cite[Section~7, Conjecture~7.1]{Vi10}, Vinroot proposed the symmetric conjecture
 \begin{equation}\label{eq:vin-conj}
-  q^{(d-r)/2}(q-1)^r \le S(\bG(\FF_q)) \le q^{(d-r)/2}(q+1)^r.
+  q^{(d-r)/2}(q-1)^r \le S(\bG(\FF_q)) \le q^{(d-r)/2}(q+1)^r
 \end{equation}
+for every connected reductive group $\bG$ over $\overline{\FF}_q$ with connected center defined over $\FF_q$.
 
-In the discussion immediately preceding this conjecture \cite[p.~656]{Vi10}, Vinroot verified the upper bound in \eqref{eq:vin-conj} for $\GL(n,\FF_q)$, $\GU(n,\FF_{q^2})$, and $\GSp(2n,\FF_q)$ ($q$ odd), while explicitly noting that for $\SO(2n+1,\FF_q)$ and $\GO^{\pm,\circ}(2n,\FF_q)$ ($q$ odd) it had only been checked for small $n$ and that proving it for all $n$ would require tightening the inequality lemmas of \cite[Section~5]{Vi10}.
+\subsection*{Prior results (2010 to 2026)}
+In \cite[p.~656]{Vi10}, Vinroot verified \eqref{eq:vin-conj} for $\GL(n,\FF_q)$, $\GU(n,\FF_{q^2})$, and $\GSp(2n,\FF_q)$ ($q$ odd), leaving $\SO(2n+1,\FF_q)$ and $\GO^{\pm,\circ}(2n,\FF_q)$ ($q$ odd) unchecked for general $n$. Shortly thereafter, F.~Jiang and C.~R.~Vinroot \cite[Theorem~5.1]{JiVi11} resolved \eqref{eq:vin-conj} for all connected classical groups with connected center in odd characteristic, including $\SO(2n+1,\FF_q)$ and $\GO^{\pm,\circ}(2n,\FF_q)$. Their proof established the rank-dependent intermediate bounds
+\[
+  O_n(q) \le q^{n^2 - n}(q^2 + 1)^n = q^{n^2 + n}(1 + q^{-2})^n
+\]
+(\cite[Proposition~5.1]{JiVi11}) and
+\[
+  E_n(q) \le \begin{cases} q^{n^2}(1 + q^{-2})^n, & n \text{ even}, \\ 2q^{n^2 - 1}(1 + q^{-2})^n, & n \text{ odd} \end{cases}
+\]
+(\cite[Lemma~5.2]{JiVi11}), whose multiplicative factors $(1 + q^{-2})^n$ grow exponentially with $n$ for fixed $q$.
 
-The purpose of this paper is to prove the upper bound \eqref{eq:vin-conj} unconditionally for all five classical families treated in \cite[Theorem~6.2]{Vi10}, and in fact to replace the factor $(q+1)^r$ by a uniform quadratic factor $(q+1)^2$ for both orthogonal families whenever $n \ge 2$.
+For exceptional groups of Lie type, Spiga and Zalesski \cite[Proposition~4.1 and Table~1]{SpZa13} established computer-assisted upper bounds $S(G) < C$ for adjoint isogeny types:
+\[
+  \begin{array}{c|cccccc}
+    G & G_2(q) & F_4(q) & E_6(q) & {}^2E_6(q) & E_7(q) & E_8(q) \\ \hline
+    C & q^8 + \frac{3}{2}q^6 & q^{28} + q^{27} & q^{42} + q^{38} & q^{42} + q^{39} & q^{70} + q^{67} & q^{128} + q^{125} \\
+    q^{(d-r)/2}(q+1)^r & q^6(q+1)^2 & q^{24}(q+1)^4 & q^{36}(q+1)^6 & q^{36}(q+1)^6 & q^{63}(q+1)^7 & q^{120}(q+1)^8
+  \end{array}
+\]
+In every column, $C < q^{(d-r)/2}(q+1)^r$ for all prime powers $q \ge 2$ (for example, $1 + \frac{3}{2}q^{-2} < 1 + 2q^{-1} + q^{-2}$ for $G_2$, and $1 + q^{-1} < (1 + q^{-1})^4$ for $F_4$). Note that this relies on computer-assisted results in \cite{SpZa13} and does not by itself cover arbitrary mixed reductive groups combining exceptional factors with central tori.
 
-\begin{theorem}[Main Theorem]\label{thm:main}
-Let $n \ge 1$ be an integer, and let $\bG(\FF_q)$ be any of the following connected classical groups with connected center, of dimension $d$ and rank $r$:
+For characteristic two, Fulman, Guralnick, and Stanton \cite{FGS16} derived product generating functions for proportions of involutions in classical groups (and proved the fixed-$q$, $n \to \infty$ limits $\lim_{n\to\infty} O_n(q)/q^{n^2+n} = \prod_{i \ge 1}(1 + q^{-2i})^2$ and $\lim_{n\to\infty} S(\Ort^{\pm}(2n,\FF_q))/q^{n^2} = \prod_{i \ge 1}(1 + q^{-(2i-1)})^2$ for odd $q$). Vinroot subsequently proved total orthogonality (all Frobenius-Schur indicators equal to $1$) for $\Sp(2n,\FF_q)$ in characteristic two \cite[Theorem~4.2]{Vi17} and for $\Ort^{\pm}(2n,\FF_q)$ and $\SO^{\pm}(4m,\FF_q)$ in characteristic two \cite[Theorems~8.2 and~8.3]{Vi18}.
+
+\subsection*{Contributions of this paper}
+We prove two main theorems. First, we replace the rank-dependent bounds of \cite{JiVi11} with elementary \emph{rank-independent} uniform bounds valid for all $n \ge 1$ and all $q \ge 2$ (with linear $(1 + 1/q)$ bounds for all $q \ge 3$ and a $(1 - q^{-2})$ bound for $\GO^{\pm,\circ}(4l,\FF_q)$ when $q$ is odd). Second, by a simple coefficientwise comparison of the generating functions of \cite{FGS16,Vi17,Vi18}, we deduce that the conjectured upper bound \eqref{eq:vin-conj} and our rank-independent uniform bounds hold equally in \emph{even characteristic} for $\Sp(2n,\FF_q)$, $\GSp(2n,\FF_q)$, and $\GO^{\pm,\circ}(2n,\FF_q)$.
+
+\begin{theorem}[Main Theorem: Uniform Bounds in All Characteristics]\label{thm:main}
+Let $n \ge 1$ be an integer, and let $G = \bG(\FF_q)$ be any of the following finite classical groups arising from a connected classical algebraic group $\bG$ with connected center over $\overline{\FF}_q$, of dimension $d$ and rank $r$:
 \begin{enumerate}
   \item $\GL(n,\FF_q)$ ($d = n^2$, $r = n$), for every prime power $q \ge 2$;
   \item $\GU(n,\FF_{q^2})$ ($d = n^2$, $r = n$), for every prime power $q \ge 2$;
-  \item $\GSp(2n,\FF_q)$ ($d = 2n^2 + n + 1$, $r = n + 1$), for every odd prime power $q \ge 3$;
-  \item $\SO(2n+1,\FF_q)$ ($d = 2n^2 + n$, $r = n$), for every odd prime power $q \ge 3$;
-  \item $\GO^{\pm,\circ}(2n,\FF_q)$ ($d = 2n^2 - n + 1$, $r = n + 1$), for every odd prime power $q \ge 3$.
+  \item $\GSp(2n,\FF_q)$ ($d = 2n^2 + n + 1$, $r = n + 1$), for every prime power $q \ge 2$;
+  \item $\SO(2n+1,\FF_q)$ ($d = 2n^2 + n$, $r = n$) for odd $q \ge 3$, and $\Sp(2n,\FF_q)$ ($d = 2n^2 + n$, $r = n$) for even $q \ge 2$;
+  \item $\GO^{\pm,\circ}(2n,\FF_q)$ ($d = 2n^2 - n + 1$, $r = n + 1$), for every prime power $q \ge 2$ (using the characteristic-two connected component in even characteristic; see Section~\ref{sec:even}).
 \end{enumerate}
 Then Vinroot's conjectured inequality \eqref{eq:vin-conj} holds:
 \[
-  q^{(d-r)/2}(q-1)^r \le S(\bG(\FF_q)) \le q^{(d-r)/2}(q+1)^r.
+  q^{(d-r)/2}(q-1)^r \le S(G) \le q^{(d-r)/2}(q+1)^r.
 \]
-Moreover, equality holds in the upper bound if and only if $\bG(\FF_q) = \GU(1,\FF_{q^2})$ (where $S(\GU(1,\FF_{q^2})) = q+1$). For the orthogonal families and all $n \ge 2$, the following sharper uniform bounds hold:
-\begin{align}
-  S(\SO(2n+1,\FF_q)) &< q^{n^2+n-2}(q+1)^2 \le q^{n^2}(q+1)^n, \label{eq:so-sharp} \\
-  S(\GO^{\pm,\circ}(2n,\FF_q)) &< q^{n^2-1}(q+1)^2 \le q^{n^2-n}(q+1)^{n+1}. \label{eq:go-sharp}
-\end{align}
+Within these families, equality holds in the \emph{upper} bound if and only if $G = \GU(1,\FF_{q^2})$ (where $S(\GU(1,\FF_{q^2})) = q+1$). (By contrast, equality holds in the lower bound for, e.g., $\GL(1,\FF_q)$ and $\GO^{+,\circ}(2,\FF_q)$.)
+
+Moreover, the following rank-independent uniform upper bounds hold (in both odd and even characteristic):
+\begin{itemize}
+  \item For family~(4):
+  \begin{align}
+    S(G) &\le q^{n^2 + n} C_{\mathrm{SO}}(q) < q^{n^2 + n - 1}(q+1) && (n \ge 1,\ q \ge 3), \label{eq:so-lin} \\
+    S(G) &\le q^{n^2 + n} C_{\mathrm{SO}}(q) < q^{n^2 + n - 2}(q+1)^2 && (n \ge 2,\ q \ge 2), \label{eq:so-quad}
+  \end{align}
+  with $S(G) \le O_1(q) = q^2 + 1 < q(q+1)$ for $n = 1$ and all $q \ge 2$.
+  \item For family~(3): $S(\GSp(2n,\FF_q)) \le q^{n^2}(q-1)(q+1)^n$ for odd $q \ge 3$, and $S(\GSp(2n,\FF_q)) \le (q-1)O_n(q) < q^{n^2+n-1}(q-1)(q+1)$ for even $q \ge 4$ (and $(q-1)O_n(2) < 2^{n^2+n-2} \cdot 9$ for $q = 2$, $n \ge 2$).
+  \item For family~(5):
+  \begin{align}
+    S(\GO^{\pm,\circ}(2n,\FF_q)) &< q^{n^2}(q+1) && (n \ge 2,\ q \ge 3), \label{eq:go-lin} \\
+    S(\GO^{\pm,\circ}(2n,\FF_q)) &< q^{n^2 - 1}(q+1)^2 && (n \ge 2,\ q \ge 2), \label{eq:go-quad}
+  \end{align}
+  and for even $n = 2l \ge 2$ and odd $q \ge 3$,
+  \begin{equation}\label{eq:go-4l}
+    S(\GO^{\pm,\circ}(4l,\FF_q)) \le (q-1)E_{2l}(q) < q^{4l^2 + 1}(1 - q^{-2}).
+  \end{equation}
+\end{itemize}
 \end{theorem}
 
-\begin{remark}[Scope and open cases]
-Throughout this paper, we take as given the exact character degree sum formulas (and the reduction lemma \cite[Lemma~6.1]{Vi10}) from the cited literature \cite{Go83,Kl83,Mac95,ThVi07,Vi05,Vi10}, and we supply complete, self-contained analytical proofs of every inequality, low-rank identification, and asymptotic statement derived from them. Conjecture~7.2 of \cite{Vi10} remains open for even-$q$ symplectic and orthogonal groups with connected center (such as $\operatorname{Sp}(2n,\FF_q) \cong \SO(2n+1,\FF_q)$, $\GSp(2n,\FF_q)$, and $\GO^{\pm,\circ}(2n,\FF_q)$ when $q$ is even) and for exceptional connected reductive groups.
-\end{remark}
+Note that in \eqref{eq:so-lin}, the rational factor $C_{\mathrm{SO}}(q) = \frac{q^6 + q^4 - q^2 + 1}{q^2(q^2 - 2)(q^2 + 1)} = 1 + 2q^{-2} + O(q^{-4})$ already achieves a uniform relative error of order $q^{-2}$ for all $n$, while \eqref{eq:go-lin} improves the upper-bound slack from $(1 + 1/q)^{n+1}$ to $(1 + 1/q)$ for all $n \ge 2$ and $q \ge 3$.
 
-\section{Preliminaries and Exact Formulas}
+\section{Preliminaries and Exact Formulas}\label{sec:prelim}
 
 For integers $0 \le k \le n$ and a real number $x > 1$, the Gaussian binomial coefficient is
 \[
   \qbin{n}{k}{x} := \prod_{j=1}^{k} \frac{x^{n-k+j} - 1}{x^j - 1}
   = x^{k(n-k)} \prod_{j=1}^{k} \frac{1 - x^{-(n-k+j)}}{1 - x^{-j}},
 \]
-with the empty product equal to $1$ when $k = 0$. For every integer $n \ge 0$ and every $q > 1$, define the two Gaussian sums
+with the empty product equal to $1$ when $k = 0$. For every integer $n \ge 0$ and every real $q > 1$, define the two Gaussian polynomial sums
 \begin{align*}
   E_n(q) &:= \sum_{k=0}^{n} q^{2k(n-k)} \qbin{n}{k}{q^2}, \\
   O_n(q) &:= \sum_{k=0}^{n} q^{2k(n-k+1)} \qbin{n}{k}{q^2}.
 \end{align*}
-Note that $E_0(q) = 1$, $E_1(q) = 2$, and $O_1(q) = q^2 + 1$.
+Note that $E_0(q) = 1$, $E_1(q) = 2$, $E_2(q) = q^4 + q^2 + 2$, and $O_1(q) = q^2 + 1$.
 
-We recall the exact character degree sum formulas and reduction bounds from the literature.
+The algebraic group dimensions $d$ and absolute ranks $r$ are standard (see, e.g., \cite{Ca85,DiMi91}; summarized in \cite[Section~6]{Vi10}). We recall the exact character degree sum formulas and reduction bounds from the literature:
 
 \begin{enumerate}
-  \item \textbf{General linear group} (\cite{Go83,Kl83,Mac95}; \cite[p.~656]{Vi10}): for all $n \ge 1$ and all prime powers $q \ge 2$,
+  \item \textbf{General linear group} (\cite[Corollary~3.3]{Kl83}, \cite[Chapter~IV, \S6, Example~5, p.~290]{Mac95}; and \cite{Go83} for odd $q$): for all $n \ge 1$ and all prime powers $q \ge 2$,
   \begin{equation}\label{eq:S-GL}
     S(\GL(n,\FF_q)) = \prod_{i=1}^{n} \bigl(q^i - \varepsilon_i\bigr),
     \qquad \varepsilon_i := \frac{1 - (-1)^i}{2} \in \{0,1\}.
   \end{equation}
-  \item \textbf{Unitary group} (\cite[Theorem~5.2]{ThVi07}; \cite[p.~655]{Vi10}): for all $n \ge 1$ and all prime powers $q \ge 2$,
+  \item \textbf{Unitary group} (\cite[Theorem~5.2]{ThVi07}; quoted in \cite[p.~654]{Vi10}): for all $n \ge 1$ and all prime powers $q \ge 2$,
   \begin{equation}\label{eq:S-U}
     S(\GU(n,\FF_{q^2})) = \prod_{i=1}^{n} \bigl(q^i + \varepsilon_i\bigr).
   \end{equation}
-  \item \textbf{Symplectic similitude group} (\cite[Corollary~6.1]{Vi05}; \cite[p.~656]{Vi10}): for all $n \ge 1$ and all odd prime powers $q \ge 3$,
+  \item \textbf{Symplectic similitude group, odd $q$} (\cite[Corollary~6.1]{Vi05}; quoted in \cite[p.~656]{Vi10}): for all $n \ge 1$ and all odd prime powers $q \ge 3$,
   \begin{equation}\label{eq:S-GSp}
     S(\GSp(2n,\FF_q)) = \frac{1}{2} q^{n(n+1)/2} (q-1) \left( \prod_{i=1}^{n} (q^i + 1) + \prod_{i=1}^{n} \bigl(q^i + (-1)^i\bigr) \right).
   \end{equation}
-  \item \textbf{Odd special orthogonal group} (\cite[Corollary~4.3]{Vi10}): for all $n \ge 1$ and all odd prime powers $q \ge 3$,
+  \item \textbf{Odd special orthogonal group, odd $q$} (\cite[Corollary~4.1]{Vi10}): for all $n \ge 1$ and all odd prime powers $q \ge 3$,
   \begin{equation}\label{eq:S-SO}
     S(\SO(2n+1,\FF_q)) = O_n(q).
   \end{equation}
-  \item \textbf{Even orthogonal groups} (\cite[Theorem~4.2(2)]{Vi10}): for all $n \ge 1$ and all odd prime powers $q \ge 3$,
+  \item \textbf{Even full orthogonal groups, odd $q$} (\cite[Theorem~4.1(2)]{Vi10}): for all $n \ge 1$ and all odd prime powers $q \ge 3$,
   \begin{equation}\label{eq:S-Oeven}
     S(\Ort^{\pm}(2n,\FF_q)) = E_n(q) + q^{n-1}(q^n \mp 1) E_{n-1}(q).
   \end{equation}
-  \item \textbf{Connected even orthogonal similitude group} (\cite[Section~6, eq.~(6.1) and Lemma~6.1]{Vi10}): for $q$ odd,
-  \[
-    \GO^{\circ}(2n,\overline{\FF}_q) = \{ g \in \GO(2n,\overline{\FF}_q) \mid \det(g) = \mu(g)^n \},
-  \]
-  where $\mu$ is the similitude multiplier. Its two $\FF_q$-forms $\GO^{\pm,\circ}(2n,\FF_q)$ satisfy
+  (Note that the arXiv preprint \texttt{arXiv:0908.2398v1}, Theorem~4.1(2), and the centralizer index computation in its proof confirm the paired sign $q^n \mp 1$, with $-$ for $\Ort^+$ and $+$ for $\Ort^-$.)
+  \item \textbf{Connected even orthogonal similitude group, odd $q$} (\cite[Section~6, eqs.~(6.1) and~(6.2), and Lemma~6.1]{Vi10}): for $q$ odd, $\GO^{\circ}(2n,\overline{\FF}_q) = \{ g \in \GO(2n,\overline{\FF}_q) \mid \det(g) = \mu(g)^n \}$, where $\mu$ is the similitude multiplier. Its $\FF_q$-forms $\GO^{\pm,\circ}(2n,\FF_q)$ satisfy the Clifford-theoretic upper reduction bounds (not exact formulas):
   \begin{equation}\label{eq:S-GO}
-    S(\GO^{\pm,\circ}(2n,\FF_q)) \le (q-1) S(\Ort^{\pm}(2n,\FF_q))
-    \le (q-1)\bigl(E_n(q) + q^{n-1}(q^n + 1) E_{n-1}(q)\bigr).
+    S(\GO^{\pm,\circ}(2n,\FF_q)) \le (q-1) S(\SO^{\pm}(2n,\FF_q)) \le (q-1) S(\Ort^{\pm}(2n,\FF_q)).
   \end{equation}
-  \item \textbf{Even special orthogonal group in dimension divisible by $4$} (\cite[Corollary~4.4]{Vi10}): for all $l \ge 1$ and all odd prime powers $q \ge 3$, every irreducible character of $\SO^{\pm}(4l,\FF_q)$ is real-valued, and
+  Define $R^{\pm}(n,q) := (q-1)\bigl(E_n(q) + q^{n-1}(q^n \mp 1) E_{n-1}(q)\bigr)$, so that $S(\GO^{\pm,\circ}(2n,\FF_q)) \le R^{\pm}(n,q) \le R^{-}(n,q)$ for odd $q$.
+  \item \textbf{Even special orthogonal group in dimension $4l$, odd $q$} (\cite[Corollary~4.2]{Vi10}, using \cite[Theorems~1 and~2]{Go85}): for all $l \ge 1$ and all odd prime powers $q \ge 3$, every irreducible character of $\SO^{\pm}(4l,\FF_q)$ is real-valued, and
   \begin{equation}\label{eq:S-SO4l}
     S(\SO^{\pm}(4l,\FF_q)) = E_{2l}(q).
   \end{equation}
 \end{enumerate}
 
-The lower bound in Theorem~\ref{thm:main} is already established in full generality by \cite[Proposition~7.1]{Vi10}. (We also verify it directly for the explicit abelian groups $\GO^{\pm,\circ}(2,\FF_q)$ in Lemma~\ref{lem:go-n1}.)
+The lower bound in Theorem~\ref{thm:main} holds in every case by \cite[Proposition~7.1]{Vi10}.
 
 \section{Elementary \texorpdfstring{$q$}{q}-Binomial and Gaussian Sum Bounds}
 
-The key replacement for \cite[Lemmas~5.1, 5.2, and~5.3]{Vi10} is the following direct product bound, which preserves the exact leading power $x^{k(n-k)}$ and loses only a bounded factor $(x-1)/(x-2)$.
+All inequalities in this section hold for \emph{real} $q \ge 2$ (or $q \ge 3$ where stated), viewed purely as statements about the Gaussian polynomials $E_n(q)$ and $O_n(q)$. Group-theoretic interpretations require prime powers of the appropriate characteristic.
 
 \begin{lemma}[Uniform $q$-binomial bound]\label{lem:qbin}
 For every real number $x > 2$ and all integers $0 \le k \le n$,
 \begin{equation}\label{eq:qbin-ub}
   \qbin{n}{k}{x} \le x^{k(n-k)} \frac{x-1}{x-2}.
 \end{equation}
-In particular, for every real $q \ge 2$ and all $0 \le k \le n$,
-\[
-  \qbin{n}{k}{q^2} \le q^{2k(n-k)} \frac{q^2 - 1}{q^2 - 2}.
-\]
+In particular, for every real $q \ge 2$ and all $0 \le k \le n$, $\qbin{n}{k}{q^2} \le q^{2k(n-k)} \frac{q^2 - 1}{q^2 - 2}$.
 \end{lemma}
 
 \begin{proof}
-We first note the elementary inequality $\prod_{j=1}^{k} (1 - a_j) \ge 1 - \sum_{j=1}^{k} a_j$ for all real numbers $a_1, \dots, a_k \in [0,1]$. This holds by induction on $k$: the case $k=0$ is $1 \ge 1$, and for the step from $k$ to $k+1$, since $1 - a_{k+1} \ge 0$ and $a_{k+1} \sum_{j=1}^{k} a_j \ge 0$,
+By induction on $k$, $\prod_{j=1}^{k} (1 - a_j) \ge 1 - \sum_{j=1}^{k} a_j$ for all real $a_1,\dots,a_k \in [0,1]$: the case $k=0$ is $1 \ge 1$, and for the step from $k$ to $k+1$, since $1 - a_{k+1} \ge 0$ and $a_{k+1}\sum_{j=1}^k a_j \ge 0$,
 \[
-  \prod_{j=1}^{k+1} (1 - a_j)
+  \prod_{j=1}^{k+1}(1 - a_j)
   \ge \Bigl(1 - \sum_{j=1}^{k} a_j\Bigr)(1 - a_{k+1})
   = 1 - \sum_{j=1}^{k+1} a_j + a_{k+1}\sum_{j=1}^{k} a_j
   \ge 1 - \sum_{j=1}^{k+1} a_j.
@@ -189,7 +219,7 @@ Setting $a_j = x^{-j} \in (0,1)$ yields
   = \frac{x - 2 + x^{-k}}{x - 1}
   > \frac{x - 2}{x - 1} > 0,
 \]
-since $x > 2$. In the numerator, every factor satisfies $0 < 1 - x^{-(n-k+j)} < 1$. Therefore,
+since $x > 2$. In the numerator, $0 < 1 - x^{-(n-k+j)} < 1$ for every $j$. Therefore
 \[
   \qbin{n}{k}{x}
   = x^{k(n-k)} \prod_{j=1}^{k} \frac{1 - x^{-(n-k+j)}}{1 - x^{-j}}
@@ -197,7 +227,7 @@ since $x > 2$. In the numerator, every factor satisfies $0 < 1 - x^{-(n-k+j)} < 
 \]
 \end{proof}
 
-Applying Lemma~\ref{lem:qbin} term-by-term to $E_n(q)$ and $O_n(q)$ reduces both sums to elementary Gaussian geometric tails. Define the rational bounding functions
+Define the rational bounding functions
 \begin{align*}
   C_{\mathrm{even}}(q) &:= \frac{q^4 + 1}{(q^2 - 2)(q^2 + 1)}, &
   C_{\mathrm{odd}}^{\ast}(q) &:= \frac{2q^4}{(q^2 - 2)(q^2 + 1)}, \\
@@ -219,345 +249,360 @@ For every integer $n \ge 0$ and every real $q \ge 2$:
 \end{lemma}
 
 \begin{proof}
-Write $K(q) := \frac{q^2 - 1}{q^2 - 2}$. By Lemma~\ref{lem:qbin},
-\[
-  E_n(q) \le K(q) \sum_{k=0}^{n} q^{4k(n-k)},
-  \qquad
-  O_n(q) \le K(q) \sum_{k=0}^{n} q^{4k(n-k) + 2k}.
-\]
+Write $K(q) := \frac{q^2 - 1}{q^2 - 2}$. By Lemma~\ref{lem:qbin}, $E_n(q) \le K(q) \sum_{k=0}^{n} q^{4k(n-k)}$ and $O_n(q) \le K(q) \sum_{k=0}^{n} q^{4k(n-k) + 2k}$.
 
-\emph{Proof of \eqref{eq:E-even}.} Let $n = 2m$ and substitute $k = m + t$ with $t \in \{-m,\dots,m\}$. Then $4k(n-k) = 4(m^2 - t^2) = n^2 - 4t^2$. For every integer $t$ with $|t| \ge 1$, we have $4t^2 \ge 4|t|$. Therefore,
+\emph{Proof of \eqref{eq:E-even}.} Let $n = 2m$ and set $k = m + t$ ($-m \le t \le m$). Then $4k(n-k) = n^2 - 4t^2$, and $4t^2 \ge 4|t|$ for $|t| \ge 1$. Hence
 \[
   \sum_{k=0}^{2m} q^{4k(2m-k)}
-  = q^{n^2} \Bigl(1 + 2\sum_{t=1}^{m} q^{-4t^2}\Bigr)
-  \le q^{n^2} \Bigl(1 + 2\sum_{t=1}^{\infty} q^{-4t}\Bigr)
-  = q^{n^2} \Bigl(1 + \frac{2}{q^4 - 1}\Bigr)
-  = q^{n^2} \frac{q^4 + 1}{q^4 - 1}.
+  \le q^{n^2}\Bigl(1 + 2\sum_{t=1}^{\infty} q^{-4t}\Bigr)
+  = q^{n^2}\frac{q^4 + 1}{q^4 - 1}.
 \]
 Multiplying by $K(q)$ and cancelling $q^2 - 1$ from $q^4 - 1 = (q^2 - 1)(q^2 + 1)$ yields \eqref{eq:E-even}.
 
-\emph{Proof of \eqref{eq:E-odd}.} Let $n = 2m + 1$. Pair the indices as $k = m - t$ and $k = m + 1 + t$ for $t \in \{0,\dots,m\}$. Both give
-\[
-  4k(n-k) = 4(m-t)(m+1+t) = 4m(m+1) - 4t(t+1) = n^2 - 1 - 4t(t+1).
-\]
-For every integer $t \ge 1$, we have $4t(t+1) \ge 8t$ (and equality holds for $t=0$). Hence
+\emph{Proof of \eqref{eq:E-odd}.} Let $n = 2m + 1$. Pair $k = m - t$ and $k = m + 1 + t$ for $t \in \{0,\dots,m\}$. Both give $4k(n-k) = 4m(m+1) - 4t(t+1) = n^2 - 1 - 4t(t+1)$. Since $4t(t+1) \ge 8t$ for all $t \ge 0$,
 \[
   \sum_{k=0}^{2m+1} q^{4k(2m+1-k)}
-  = 2 q^{n^2 - 1} \sum_{t=0}^{m} q^{-4t(t+1)}
-  \le 2 q^{n^2 - 1} \sum_{t=0}^{\infty} q^{-8t}
-  = 2 q^{n^2 - 1} \frac{q^8}{q^8 - 1}.
+  \le 2 q^{n^2 - 1}\sum_{t=0}^{\infty} q^{-8t}
+  = 2 q^{n^2 - 1}\frac{q^8}{q^8 - 1}.
 \]
-Multiplying by $K(q)$ and using $q^8 - 1 = (q^2 - 1)(q^2 + 1)(q^4 + 1)$ gives the first inequality in \eqref{eq:E-odd}. The second follows immediately from $\frac{q^8}{q^4 + 1} < \frac{q^8}{q^4} = q^4$.
+Multiplying by $K(q)$ and cancelling $q^2 - 1$ from $q^8 - 1 = (q^2 - 1)(q^2 + 1)(q^4 + 1)$ gives the first inequality in \eqref{eq:E-odd}. The second follows from $q^8/(q^4 + 1) < q^4$.
 
-\emph{Proof of \eqref{eq:O-bound}.} We consider both parities of $n$.
+\emph{Proof of \eqref{eq:O-bound}.}
 \begin{itemize}
-  \item If $n = 2m$, write $k = m + t$ ($-m \le t \le m$). Then
-  \[
-    4k(n-k) + 2k = 4(m^2 - t^2) + 2(m + t) = n^2 + n - (4t^2 - 2t).
-  \]
-  The $t=0$ term has exponent $n^2 + n$. For $t = j \ge 1$, $4j^2 - 2j \ge 4j - 2$; for $t = -j$ ($j \ge 1$), $4j^2 + 2j \ge 4j + 2$.
-  \item If $n = 2m + 1$, write $k = m + 1 + t$ ($-m-1 \le t \le m$). Then
-  \[
-    4k(n-k) + 2k = 4(m+1+t)(m-t) + 2(m+1+t) = 4m^2 + 6m + 2 - (4t^2 + 2t) = n^2 + n - (4t^2 + 2t).
-  \]
-  The $t=0$ term has exponent $n^2 + n$. For $t = -j$ ($j \ge 1$), $4j^2 - 2j \ge 4j - 2$; for $t = j \ge 1$, $4j^2 + 2j \ge 4j + 2$.
+  \item If $n = 2m$, set $k = m + t$ ($-m \le t \le m$): then $4k(n-k) + 2k = n^2 + n - (4t^2 - 2t)$. For $j \ge 1$, $4j^2 - 2j \ge 4j - 2$ ($t = j$) and $4j^2 + 2j \ge 4j + 2$ ($t = -j$).
+  \item If $n = 2m + 1$, set $k = m + 1 + t$ ($-m-1 \le t \le m$): then $4k(n-k) + 2k = n^2 + n - (4t^2 + 2t)$. For $j \ge 1$, $4j^2 - 2j \ge 4j - 2$ ($t = -j$) and $4j^2 + 2j \ge 4j + 2$ ($t = j$).
 \end{itemize}
-In both parities, the exponents for $t \ne 0$ are bounded above by $n^2 + n - (4j - 2)$ and $n^2 + n - (4j + 2)$ for $j \ge 1$ (each appearing at most once). Therefore,
+In both parities, the $t = 0$ term is $q^{n^2+n}$, and the remaining terms are bounded above by the disjoint majorants $q^{n^2+n-(4j-2)}$ (at most once per $j \ge 1$) and $q^{n^2+n-(4j+2)}$ (at most once per $j \ge 1$). Therefore,
 \begin{align*}
   \sum_{k=0}^{n} q^{4k(n-k) + 2k}
-  &\le q^{n^2 + n} \left(1 + \sum_{j=1}^{\infty} \bigl(q^{-(4j-2)} + q^{-(4j+2)}\bigr)\right) \\
-  &= q^{n^2 + n} \left(1 + \frac{q^{-2} + q^{-6}}{1 - q^{-4}}\right)
-  = q^{n^2 + n} \frac{q^6 + q^4 - q^2 + 1}{q^2(q^4 - 1)}.
+  &\le q^{n^2 + n}\Bigl(1 + \sum_{j=1}^{\infty}\bigl(q^{-(4j-2)} + q^{-(4j+2)}\bigr)\Bigr) \\
+  &= q^{n^2 + n}\Bigl(1 + \frac{q^{-2} + q^{-6}}{1 - q^{-4}}\Bigr)
+  = q^{n^2 + n}\frac{q^6 + q^4 - q^2 + 1}{q^2(q^4 - 1)}.
 \end{align*}
-Multiplying by $K(q) = \frac{q^2 - 1}{q^2 - 2}$ and cancelling $q^2 - 1$ yields \eqref{eq:O-bound}.
+Multiplying by $K(q)$ and cancelling $q^2 - 1$ gives \eqref{eq:O-bound}.
 \end{proof}
 
 \begin{lemma}[Rational constant inequalities]\label{lem:rat}
-For every real $q \ge 2$:
-\begin{align}
-  C_{\mathrm{SO}}(q) &< \Bigl(1 + \frac{1}{q}\Bigr)^2, \label{eq:rat-so} \\
-  C_{\mathrm{GO}}(q) &< \Bigl(1 + \frac{1}{q}\Bigr)^2, \label{eq:rat-go} \\
-  C_{\mathrm{even}}(q) &< \Bigl(1 + \frac{1}{q}\Bigr)^2. \label{eq:rat-even}
-\end{align}
-Moreover, for every real $q \ge 3$,
-\begin{equation}\label{eq:rat-even-q3}
-  C_{\mathrm{even}}(q) < 1 + \frac{1}{q}.
-\end{equation}
+All shifted polynomial identities below are verified symbolically and parsed verbatim from this file by \texttt{src/check\_tex\_parity.py}.
+\begin{enumerate}
+  \item For every real $q \ge 2$:
+  \begin{equation}\label{eq:rat-quad}
+    C_{\mathrm{SO}}(q) < \Bigl(1 + \frac{1}{q}\Bigr)^2, \qquad
+    C_{\mathrm{GO}}(q) < \Bigl(1 + \frac{1}{q}\Bigr)^2, \qquad
+    C_{\mathrm{even}}(q) < \Bigl(1 + \frac{1}{q}\Bigr)^2.
+  \end{equation}
+  \item For every real $q \ge 3$:
+  \begin{equation}\label{eq:rat-lin}
+  \begin{aligned}
+    C_{\mathrm{even}}(q) &< 1 + \frac{1}{q}, \qquad
+    C_{\mathrm{SO}}(q) < 1 + \frac{1}{q}, \\
+    \Bigl(1 - \frac{1}{q}\Bigr)\Bigl((1 + q^{-3})C_{\mathrm{even}}(q) + \frac{C_{\mathrm{odd}}^{\ast}(q)}{q}\Bigr) &< 1 + \frac{1}{q}.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Set $u := q - 2 \ge 0$. All denominators below are strictly positive for $q \ge 2$.
-\begin{itemize}
-  \item For \eqref{eq:rat-so}, clearing denominators gives
-  \begin{align*}
-    \Bigl(1 + \frac{1}{q}\Bigr)^2 - C_{\mathrm{SO}}(q)
-    &= \frac{(q+1)^2(q^2 - 2)(q^2 + 1) - (q^6 + q^4 - q^2 + 1)}{q^2(q^2 - 2)(q^2 + 1)} \\
-    &= \frac{2q^5 - q^4 - 2q^3 - 2q^2 - 4q - 3}{q^2(q^2 - 2)(q^2 + 1)} \\
-    &= \frac{2u^5 + 19u^4 + 70u^3 + 122u^2 + 92u + 13}{q^2(q^2 - 2)(q^2 + 1)} > 0.
-  \end{align*}
-  \item For \eqref{eq:rat-go}, clearing denominators factors out $(q+1)$ directly:
-  \begin{align*}
-    \Bigl(1 + \frac{1}{q}\Bigr)^2 - C_{\mathrm{GO}}(q)
-    &= \frac{(q+1)\bigl(q(q+1)(q^2 - 2) - (q-1)(q^3 + q^2 - q + 1)\bigr)}{q^3(q^2 - 2)} \\
-    &= \frac{(q+1)(q^3 - 4q + 1)}{q^3(q^2 - 2)}
-    = \frac{(q+1)\bigl(q(q^2 - 4) + 1\bigr)}{q^3(q^2 - 2)} > 0,
-  \end{align*}
-  since $q^2 - 4 \ge 0$ for all $q \ge 2$.
-  \item For \eqref{eq:rat-even},
-  \begin{align*}
-    \Bigl(1 + \frac{1}{q}\Bigr)^2 - C_{\mathrm{even}}(q)
-    &= \frac{2(q^5 - q^3 - 2q^2 - 2q - 1)}{q^2(q^2 - 2)(q^2 + 1)} \\
-    &= \frac{2(u^5 + 10u^4 + 39u^3 + 72u^2 + 58u + 11)}{q^2(q^2 - 2)(q^2 + 1)} > 0.
-  \end{align*}
-  \item For \eqref{eq:rat-even-q3}, write $v := q - 3 \ge 0$. Then
-  \begin{align*}
-    \Bigl(1 + \frac{1}{q}\Bigr) - C_{\mathrm{even}}(q)
-    &= \frac{(q+1)(q^2 - 2)(q^2 + 1) - q(q^4 + 1)}{q(q^2 - 2)(q^2 + 1)} \\
-    &= \frac{q^4 - q^3 - q^2 - 3q - 2}{q(q^2 - 2)(q^2 + 1)}
-    = \frac{v^4 + 11v^3 + 42v^2 + 60v + 34}{q(q^2 - 2)(q^2 + 1)} > 0. \qedhere
-  \end{align*}
-\end{itemize}
+All denominators are strictly positive for $q \ge 2$. Write $u := q - 2 \ge 0$ in part~(1) and $v := q - 3 \ge 0$ in part~(2).
+
+\emph{Part (1).} Direct clearing of denominators yields
+\begin{align*}
+  \Bigl(1 + \frac{1}{q}\Bigr)^2 - C_{\mathrm{SO}}(q)
+  &= \frac{2q^5 - q^4 - 2q^3 - 2q^2 - 4q - 3}{q^2(q^2 - 2)(q^2 + 1)}
+  = \frac{2u^5 + 19u^4 + 70u^3 + 122u^2 + 92u + 13}{q^2(q^2 - 2)(q^2 + 1)} > 0, \\
+  \Bigl(1 + \frac{1}{q}\Bigr)^2 - C_{\mathrm{GO}}(q)
+  &= \frac{(q+1)(q^3 - 4q + 1)}{q^3(q^2 - 2)}
+  = \frac{(q+1)\bigl(q(q^2 - 4) + 1\bigr)}{q^3(q^2 - 2)} > 0, \\
+  \Bigl(1 + \frac{1}{q}\Bigr)^2 - C_{\mathrm{even}}(q)
+  &= \frac{2(q^5 - q^3 - 2q^2 - 2q - 1)}{q^2(q^2 - 2)(q^2 + 1)}
+  = \frac{2(u^5 + 10u^4 + 39u^3 + 72u^2 + 58u + 11)}{q^2(q^2 - 2)(q^2 + 1)} > 0.
+\end{align*}
+
+\emph{Part (2).} Let $D(q) := (q^2 - 2)(q^2 + 1)$. Clearing denominators yields
+\begin{align*}
+  \Bigl(1 + \frac{1}{q}\Bigr) - C_{\mathrm{even}}(q)
+  &= \frac{q^4 - q^3 - q^2 - 3q - 2}{q D(q)}
+  = \frac{v^4 + 11v^3 + 44v^2 + 72v + 34}{q D(q)} > 0, \\
+  \Bigl(1 + \frac{1}{q}\Bigr) - C_{\mathrm{SO}}(q)
+  &= \frac{q^5 - 2q^4 - q^3 - q^2 - 2q - 1}{q^2 D(q)}
+  = \frac{v^5 + 13v^4 + 65v^3 + 152v^2 + 154v + 38}{q^2 D(q)} > 0, \\
+  \Bigl(1 + \frac{1}{q}\Bigr) - \Bigl(1 - \frac{1}{q}\Bigr)\Bigl((1 + q^{-3})C_{\mathrm{even}}(q) + \frac{C_{\mathrm{odd}}^{\ast}(q)}{q}\Bigr) \\
+  &\qquad = \frac{q^6 - 2q^5 - 2q^4 - q^3 - q + 1}{q^4 D(q)}
+  = \frac{v^6 + 16v^5 + 103v^4 + 335v^3 + 558v^2 + 404v + 52}{q^4 D(q)} > 0. \qedhere
+\end{align*}
 \end{proof}
 
 \section{Low-Rank Identification for \texorpdfstring{$\GO^{\pm,\circ}(2,\FF_q)$}{GO(2, Fq)}}
 
-For $n = 1$ and $q$ odd, we identify the connected orthogonal similitude groups explicitly in order to establish both the upper bound and the lower bound directly.
-
 \begin{lemma}\label{lem:go-n1}
-Let $q \ge 3$ be an odd prime power. Then
+For every odd prime power $q \ge 3$,
 \[
   \GO^{+,\circ}(2,\FF_q) \cong (\FF_q^\times)^2,
   \qquad
   \GO^{-,\circ}(2,\FF_q) \cong \FF_{q^2}^\times.
 \]
-Consequently, $S(\GO^{+,\circ}(2,\FF_q)) = (q-1)^2$ and $S(\GO^{-,\circ}(2,\FF_q)) = q^2 - 1$, both satisfying
-\[
-  (q-1)^2 \le S(\GO^{\pm,\circ}(2,\FF_q)) < (q+1)^2.
-\]
+Consequently, $S(\GO^{+,\circ}(2,\FF_q)) = (q-1)^2$ and $S(\GO^{-,\circ}(2,\FF_q)) = q^2 - 1$, satisfying $(q-1)^2 \le S(\GO^{\pm,\circ}(2,\FF_q)) < (q+1)^2$.
 \end{lemma}
 
 \begin{proof}
-Consider a matrix $g = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \GL(2,\FF_q)$.
+Let $g = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \GL(2,\FF_q)$ with $q$ odd.
 
-For the split form $J = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, the similitude condition $g^T J g = \mu J$ reads $2ac = 0$, $2bd = 0$, and $ad + bc = \mu$. Because $q$ is odd, $ac = bd = 0$. Either $b = c = 0$ (giving $\det(g) = ad = \mu$) or $a = d = 0$ (giving $\det(g) = -bc = -\mu$). Since $\mu \ne 0$ and $q$ is odd, $-\mu \ne \mu$, so the defining condition $\det(g) = \mu$ selects precisely the diagonal matrices $\operatorname{diag}(a,d)$ with $a,d \in \FF_q^\times$. Thus $\GO^{+,\circ}(2,\FF_q) \cong (\FF_q^\times)^2$, which is abelian of order $(q-1)^2$.
+For the split form $J = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, the condition $g^T J g = \mu J$ reads $2ac = 0$, $2bd = 0$, and $ad + bc = \mu$. Since $q$ is odd, $ac = bd = 0$. Either $b = c = 0$ ($\det g = ad = \mu$) or $a = d = 0$ ($\det g = -bc = -\mu$). As $\mu \ne 0$ and $q$ is odd, $\det g = \mu$ selects precisely the diagonal matrices $\operatorname{diag}(a,d)$ ($a,d \in \FF_q^\times$), so $\GO^{+,\circ}(2,\FF_q) \cong (\FF_q^\times)^2$.
 
-For the non-split form $B = \begin{pmatrix} 1 & 0 \\ 0 & -\delta \end{pmatrix}$, where $\delta \in \FF_q^\times \setminus (\FF_q^\times)^2$, the condition $g^T B g = \mu B$ reads $a^2 - \delta c^2 = \mu$, $b^2 - \delta d^2 = -\delta \mu$, and $ab - \delta cd = 0$. Since $\mu \ne 0$, $(a,c) \ne (0,0)$, so the orthogonality condition forces $(b,d) = \lambda(\delta c, a)$ for some $\lambda \in \FF_q$. Substituting into $b^2 - \delta d^2 = -\delta \mu$ gives $-\delta \lambda^2 (a^2 - \delta c^2) = -\delta \mu$, hence $\lambda^2 = 1$ and $\lambda = \pm 1$. Now $\det(g) = \lambda(a^2 - \delta c^2) = \lambda \mu$. Again using $\mu \ne 0$ and $q$ odd, $\det(g) = \mu$ forces $\lambda = 1$, i.e., $d = a$ and $b = \delta c$ with $a^2 - \delta c^2 \ne 0$. The map $g \mapsto a + c\sqrt{\delta}$ is a group isomorphism $\GO^{-,\circ}(2,\FF_q) \xrightarrow{\sim} \FF_{q^2}^\times$, which is cyclic of order $q^2 - 1$.
+For the non-split form $B = \operatorname{diag}(1, -\delta)$ with $\delta \in \FF_q^\times \setminus (\FF_q^\times)^2$, $g^T B g = \mu B$ reads $a^2 - \delta c^2 = \mu$, $b^2 - \delta d^2 = -\delta \mu$, and $ab - \delta cd = 0$. Since $\mu \ne 0$, $(a,c) \ne (0,0)$, so $(b,d) = \lambda(\delta c, a)$ for some $\lambda \in \FF_q$. Substituting gives $\lambda^2 = 1$, hence $\lambda = \pm 1$ and $\det g = \lambda \mu$. Again $\det g = \mu$ forces $\lambda = 1$, so $d = a$ and $b = \delta c$ with $a^2 - \delta c^2 \ne 0$. The map $g \mapsto a + c\sqrt{\delta}$ identifies $\GO^{-,\circ}(2,\FF_q) \cong \FF_{q^2}^\times$.
 
-Every irreducible character of a finite abelian group is linear, so $S(G) = |G|$, and $(q-1)^2 \le (q-1)^2 < q^2 - 1 < (q+1)^2$ for all $q \ge 3$.
+Both groups are finite abelian, so $S(G) = |G|$, and $(q-1)^2 < q^2 - 1 < (q+1)^2$.
+\end{proof}
+
+\section{Even-Characteristic Comparison Theorem}\label{sec:even}
+
+In characteristic two, $\SO(2n+1,\FF_q) \cong \Sp(2n,\FF_q)$ as finite groups, and every element of $\FF_q^\times$ has a unique square root. For a connected even-dimensional orthogonal group of similitudes $\GO^{\circ}(2n,\overline{\FF}_q)$ in characteristic two, the connected component is the kernel of the Dickson invariant on the similarity quotient, and on $\FF_q$-points the unique square root map $g \mapsto (\sqrt{\mu(g)}, \sqrt{\mu(g)}^{-1} g)$ gives the direct-product decompositions
+\begin{equation}\label{eq:char2-split}
+  \GSp(2n,\FF_q) \cong \FF_q^\times \times \Sp(2n,\FF_q),
+  \qquad
+  \GO^{\pm,\circ}(2n,\FF_q) \cong \FF_q^\times \times \SO^{\pm}(2n,\FF_q),
+\end{equation}
+where $\SO^{\pm}(2n,\FF_q)$ denotes the index-two Dickson-invariant-zero subgroup of $\Ort^{\pm}(2n,\FF_q)$ (the $\FF_q$-points of the connected component $\SO_{2n}^{\circ}$).
+
+\begin{proposition}[Characteristic-two comparison bounds]\label{prop:char2}
+For every integer $n \ge 1$ and every even prime power $q \ge 2$:
+\begin{align}
+  S(\Sp(2n,\FF_q)) &\le O_n(q), \label{eq:c2-sp} \\
+  S(\GSp(2n,\FF_q)) &\le (q - 1) O_n(q), \label{eq:c2-gsp} \\
+  S(\Ort^{\pm}(2n,\FF_q)) &\le E_n(q) + q^{n-1}(q^n \mp 1) E_{n-1}(q), \label{eq:c2-O} \\
+  S(\GO^{\pm,\circ}(2n,\FF_q)) &\le R^{\pm}(n,q) \le R^{-}(n,q). \label{eq:c2-GO}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+All formal power series comparisons below are coefficientwise (writing $f \preceq g$ if $[z^n] f(z) \le [z^n] g(z)$ for all $n \ge 0$). Define
+\[
+  A(z) := \prod_{i \ge 1}\Bigl(1 + \frac{z}{q^{2i-1}}\Bigr),
+  \qquad
+  B(z) := \prod_{i \ge 1}\Bigl(1 + \frac{z}{q^{2i}}\Bigr),
+  \qquad
+  D(z) := \prod_{i \ge 1}\Bigl(1 - \frac{z^2}{q^{2i}}\Bigr)^{-1}.
+\]
+Each of $A(z)$, $B(z)$, $D(z)$, and $(1 - z)^{-1}$ has nonnegative coefficients and constant term $1$. Moreover, since $q^{-(2i-1)} > q^{-2i} > 0$ for every $i \ge 1$, we have $1 \preceq B(z) \preceq A(z)$ and hence $0 \preceq B(z)(B(z) - 1) \preceq A(z)(A(z) - 1)$.
+
+\emph{Proof of \eqref{eq:c2-sp} and \eqref{eq:c2-gsp}.} By \cite[Lemma~2.1]{Vi17}, for odd $q$,
+\[
+  O_n(q) = \Bigl(\prod_{i=1}^{n}(q^{2i} - 1)\Bigr) [z^n] \frac{B(z)^2 D(z)}{1 - z}.
+\]
+Since both sides are polynomials in $q$ (with rational coefficients in $z^n$ matching identically for infinitely many odd prime powers $q$), this identity holds for all real $q > 1$. For even $q$, \cite[Lemma~2.2 and Theorem~4.2]{Vi17} establish total orthogonality of $\Sp(2n,\FF_q)$ and give
+\[
+  S(\Sp(2n,\FF_q)) = \Bigl(\prod_{i=1}^{n}(q^{2i} - 1)\Bigr) [z^n] \frac{B(z) D(z)}{1 - z}.
+\]
+Since $1 \preceq B(z)$, we have $\frac{B(z)D(z)}{1 - z} \preceq \frac{B(z)^2 D(z)}{1 - z}$, proving \eqref{eq:c2-sp}. Then \eqref{eq:c2-gsp} follows immediately from \eqref{eq:char2-split}, since $S(\FF_q^\times) = q - 1$.
+
+\emph{Proof of \eqref{eq:c2-O} and \eqref{eq:c2-GO}.} For $e \in \{1,2\}$, define
+\[
+  F_e^{\pm}(z) := D(z)\left(\frac{A(z)^e}{1 - z} \pm B(z)^e\right).
+\]
+Adding equations~(3.2) and~(3.3) of \cite{Vi18} (citing \cite{FGS16} and using $\frac{1+z}{1-z^2} = \frac{1}{1-z}$), the involution count $I(G) = |\{g \in G \mid g^2 = I\}|$ satisfies
+\[
+  [z^n] F_e^{\pm}(z) = \frac{I(\Ort^{\pm}(2n,\FF_q))}{|\SO^{\pm}(2n,\FF_q)|} q^{n^2 - n}
+  = \frac{I(\Ort^{\pm}(2n,\FF_q))}{(q^n \mp 1)\prod_{i=1}^{n-1}(q^{2i} - 1)}
+\]
+for all $n \ge 1$, with $e = 2$ for odd $q$ and $e = 1$ for even $q$. (In particular, the normalizing factor $(q^n \mp 1)\prod_{i=1}^{n-1}(q^{2i}-1)$ is the same polynomial in $q$ for both even and odd $q$.) For $e = 2$, the right-hand side equals $\bigl(E_n(q) + q^{n-1}(q^n \mp 1)E_{n-1}(q)\bigr) / \bigl((q^n \mp 1)\prod_{i=1}^{n-1}(q^{2i}-1)\bigr)$ for all odd prime powers $q$ by \eqref{eq:S-Oeven}, and hence as a rational function of $q$ for all $q > 1$.
+
+We compare $F_1^{\pm}(z)$ and $F_2^{\pm}(z)$ coefficientwise:
+\begin{align*}
+  F_2^{+}(z) - F_1^{+}(z) &= D(z)\left(\frac{A(z)(A(z) - 1)}{1 - z} + B(z)(B(z) - 1)\right) \succeq 0, \\
+  F_2^{-}(z) - F_1^{-}(z) &= D(z)\left(\frac{A(z)(A(z) - 1) - B(z)(B(z) - 1)}{1 - z} + \frac{z\, B(z)(B(z) - 1)}{1 - z}\right) \succeq 0.
+\end{align*}
+Thus $[z^n] F_1^{\pm}(z) \le [z^n] F_2^{\pm}(z)$ for all $n \ge 1$. For even $q$, \cite[Theorem~8.2]{Vi18} establishes that $\Ort^{\pm}(2n,\FF_q)$ is totally orthogonal, so $S(\Ort^{\pm}(2n,\FF_q)) = I(\Ort^{\pm}(2n,\FF_q))$. Multiplying by $(q^n \mp 1)\prod_{i=1}^{n-1}(q^{2i} - 1) > 0$ yields \eqref{eq:c2-O}.
+
+Finally, for any finite group $H$ and any subgroup $K \le H$ of index $2$, Clifford theory gives $S(K) \le S(H)$ (each $\psi \in \Irr(K)$ either extends to two characters of degree $\psi(1)$ in $H$, contributing $\psi(1) < 2\psi(1)$, or forms an $H$-orbit of size $2$ inducing to a single character of degree $2\psi(1)$ in $H$, contributing $2\psi(1) = 2\psi(1)$). Applying this to $\SO^{\pm}(2n,\FF_q) \le \Ort^{\pm}(2n,\FF_q)$ and combining with \eqref{eq:char2-split} and \eqref{eq:c2-O} gives
+\[
+  S(\GO^{\pm,\circ}(2n,\FF_q)) = (q-1) S(\SO^{\pm}(2n,\FF_q)) \le (q-1) S(\Ort^{\pm}(2n,\FF_q)) \le R^{\pm}(n,q) \le R^{-}(n,q),
+\]
+proving \eqref{eq:c2-GO}.
 \end{proof}
 
 \section{Proof of Theorem~\texorpdfstring{\ref{thm:main}}{1.1}}
 
-We treat the five classical families in turn. Note that the lower bound $q^{(d-r)/2}(q-1)^r \le S(\bG(\FF_q))$ holds in every case by \cite[Proposition~7.1]{Vi10}.
+The lower bound $q^{(d-r)/2}(q-1)^r \le S(G)$ holds in all five families by \cite[Proposition~7.1]{Vi10}. We prove the upper bounds and uniform estimates case by case.
 
 \subsection*{Case 1: \texorpdfstring{$\GL(n,\FF_q)$ ($n \ge 1$, $q \ge 2$)}{GL(n, Fq) (n >= 1, q >= 2)}}
-Here $d = n^2$, $r = n$, and $(d-r)/2 = n(n-1)/2$. From \eqref{eq:S-GL}, since $q - 1 < q$ at $i=1$ and $q^i - \varepsilon_i \le q^i$ for all $i \ge 1$,
+Here $d = n^2$, $r = n$, $(d-r)/2 = n(n-1)/2$. From \eqref{eq:S-GL}, since $q - 1 < q$ at $i = 1$ and $q^i - \varepsilon_i \le q^i$ for all $i$,
 \[
-  S(\GL(n,\FF_q)) = \prod_{i=1}^{n} (q^i - \varepsilon_i)
-  < \prod_{i=1}^{n} q^i
-  = q^{n(n+1)/2}
-  = q^{n(n-1)/2} q^n
-  < q^{n(n-1)/2}(q+1)^n.
+  S(\GL(n,\FF_q)) = \prod_{i=1}^{n}(q^i - \varepsilon_i) < \prod_{i=1}^{n} q^i = q^{n(n+1)/2} < q^{n(n-1)/2}(q+1)^n.
 \]
-The inequality is strict for all $n \ge 1$ and $q \ge 2$.
 
 \subsection*{Case 2: \texorpdfstring{$\GU(n,\FF_{q^2})$ ($n \ge 1$, $q \ge 2$)}{U(n, Fq2) (n >= 1, q >= 2)}}
-Here $d = n^2$, $r = n$, and $(d-r)/2 = n(n-1)/2$. For every integer $i \ge 1$ and every $q \ge 2$,
-\[
-  q^i + \varepsilon_i \le q^i + 1 \le q^i + q^{i-1} = q^{i-1}(q+1),
-\]
-with strict inequality whenever $i \ge 2$ (since $q^{i-1} \ge q \ge 2 > 1$). Multiplying over $i = 1,\dots,n$ in \eqref{eq:S-U} gives
-\[
-  S(\GU(n,\FF_{q^2})) = \prod_{i=1}^{n} (q^i + \varepsilon_i)
-  \le \prod_{i=1}^{n} q^{i-1}(q+1)
-  = q^{n(n-1)/2}(q+1)^n.
-\]
-For $n = 1$, $S(\GU(1,\FF_{q^2})) = q + 1 = q^0(q+1)^1$, achieving equality. For all $n \ge 2$, the factor at $i = 2$ is strictly less than $q(q+1)$ (and all factors are positive), so the inequality is strict.
+Here $d = n^2$, $r = n$, $(d-r)/2 = n(n-1)/2$. For every $i \ge 1$ and $q \ge 2$, $q^i + \varepsilon_i \le q^i + 1 \le q^{i-1}(q+1)$, with strict inequality whenever $i \ge 2$ (as $q^{i-1} \ge q \ge 2 > 1$). Multiplying in \eqref{eq:S-U} gives $S(\GU(n,\FF_{q^2})) \le q^{n(n-1)/2}(q+1)^n$, with equality for $n = 1$ and strict inequality for all $n \ge 2$.
 
-\subsection*{Case 3: \texorpdfstring{$\GSp(2n,\FF_q)$ ($n \ge 1$, $q \ge 3$ odd)}{GSp(2n, Fq) (n >= 1, q >= 3 odd)}}
-Here $d = 2n^2 + n + 1$, $r = n + 1$, and $(d-r)/2 = n^2$. Clearly $\prod_{i=1}^{n}(q^i + (-1)^i) \le \prod_{i=1}^{n}(q^i + 1)$, and as in Case~2, $\prod_{i=1}^{n}(q^i + 1) \le q^{n(n-1)/2}(q+1)^n$. Substituting into \eqref{eq:S-GSp} gives
-\[
-  S(\GSp(2n,\FF_q))
-  \le q^{n(n+1)/2}(q-1) q^{n(n-1)/2}(q+1)^n
-  = q^{n^2}(q-1)(q+1)^n
-  < q^{n^2}(q+1)^{n+1},
-\]
-with strict inequality for all $n \ge 1$ and $q \ge 3$.
-
-\subsection*{Case 4: \texorpdfstring{$\SO(2n+1,\FF_q)$ ($n \ge 1$, $q \ge 3$ odd)}{SO(2n+1, Fq) (n >= 1, q >= 3 odd)}}
-Here $d = 2n^2 + n$, $r = n$, and $(d-r)/2 = n^2$. By \eqref{eq:S-SO}, $S(\SO(2n+1,\FF_q)) = O_n(q)$.
-
-If $n = 1$, then $O_1(q) = q^2 + 1 < q^2 + q = q(q+1) = q^{1^2}(q+1)^1$ for all $q \ge 2$.
-
-If $n \ge 2$, combining \eqref{eq:O-bound} and \eqref{eq:rat-so} yields
-\[
-  O_n(q) \le q^{n^2 + n} C_{\mathrm{SO}}(q)
-  < q^{n^2 + n}\Bigl(1 + \frac{1}{q}\Bigr)^2
-  = q^{n^2 + n - 2}(q+1)^2
-  \le q^{n^2}(q+1)^n,
-\]
-where the final inequality follows from $q^{n-2} \le (q+1)^{n-2}$ for $n \ge 2$. This proves both \eqref{eq:so-sharp} and the strict conjectured upper bound for all $n \ge 2$ (and in fact for all real $q \ge 2$).
-
-\subsection*{Case 5: \texorpdfstring{$\GO^{\pm,\circ}(2n,\FF_q)$ ($n \ge 1$, $q \ge 3$ odd)}{GO(2n, Fq) (n >= 1, q >= 3 odd)}}
-Here $d = 2n^2 - n + 1$, $r = n + 1$, and $(d-r)/2 = n^2 - n$.
-
-If $n = 1$, Lemma~\ref{lem:go-n1} gives $S(\GO^{\pm,\circ}(2,\FF_q)) < (q+1)^2 = q^{1^2 - 1}(q+1)^{1+1}$.
-
-If $n \ge 2$, note that
-\[
-  q^{n-1}(q^n + 1) q^{(n-1)^2}
-  = q^{n^2 - n}(q^n + 1)
-  = q^{n^2}(1 + q^{-n})
-  \le q^{n^2}(1 + q^{-2}).
-\]
-Applying Lemma~\ref{lem:gauss} to the two terms in \eqref{eq:S-GO}:
+\subsection*{Case 3: \texorpdfstring{$\GSp(2n,\FF_q)$ ($n \ge 1$, $q \ge 2$)}{GSp(2n, Fq) (n >= 1, q >= 2)}}
+Here $d = 2n^2 + n + 1$, $r = n + 1$, $(d-r)/2 = n^2$.
 \begin{itemize}
-  \item If $n$ is even (so $n-1$ is odd), then
+  \item For odd $q \ge 3$, $\prod_{i=1}^n (q^i + (-1)^i) \le \prod_{i=1}^n (q^i + 1) \le q^{n(n-1)/2}(q+1)^n$ as in Case~2. By \eqref{eq:S-GSp},
   \[
-    E_n(q) + q^{n-1}(q^n + 1)E_{n-1}(q)
-    \le q^{n^2} C_{\mathrm{even}}(q) + q^{n^2}(1 + q^{-2})\frac{C_{\mathrm{odd}}^{\ast}(q)}{q}.
+    S(\GSp(2n,\FF_q)) \le q^{n(n+1)/2}(q-1)q^{n(n-1)/2}(q+1)^n = q^{n^2}(q-1)(q+1)^n < q^{n^2}(q+1)^{n+1}.
   \]
-  \item If $n$ is odd (so $n-1$ is even), then
-  \[
-    E_n(q) + q^{n-1}(q^n + 1)E_{n-1}(q)
-    \le q^{n^2} \frac{C_{\mathrm{odd}}^{\ast}(q)}{q} + q^{n^2}(1 + q^{-2})C_{\mathrm{even}}(q).
-  \]
+  \item For even $q \ge 2$, Proposition~\ref{prop:char2}\eqref{eq:c2-gsp} gives $S(\GSp(2n,\FF_q)) \le (q-1)O_n(q)$. Applying the bounds on $O_n(q)$ proved in Case~4 immediately yields $(q-1)O_1(q) = (q-1)(q^2+1) < q(q^2-1) < q(q+1)^2$, $(q-1)O_n(q) < q^{n^2+n-1}(q-1)(q+1) \le q^{n^2}(q+1)^{n+1}$ for $q \ge 4$ and $n \ge 1$, and $(2-1)O_n(2) < 2^{n^2+n-2}\cdot 9 \le 2^{n^2} \cdot 3^n < 2^{n^2}\cdot 3^{n+1}$ for $q = 2$ and $n \ge 2$.
 \end{itemize}
-Since $1 < 1 + q^{-2}$, both parities satisfy the common upper bound
-\[
-  E_n(q) + q^{n-1}(q^n + 1)E_{n-1}(q)
-  \le q^{n^2}(1 + q^{-2})\left(C_{\mathrm{even}}(q) + \frac{C_{\mathrm{odd}}^{\ast}(q)}{q}\right).
-\]
-Observe the exact factorization
-\[
-  C_{\mathrm{even}}(q) + \frac{C_{\mathrm{odd}}^{\ast}(q)}{q}
-  = \frac{q^4 + 2q^3 + 1}{(q^2 - 2)(q^2 + 1)}
-  = \frac{(q+1)(q^3 + q^2 - q + 1)}{(q^2 - 2)(q^2 + 1)}.
-\]
-Multiplying by $q - 1 = q(1 - q^{-1})$ in \eqref{eq:S-GO} and cancelling $q^2 + 1$ with $1 + q^{-2} = (q^2 + 1)/q^2$, we obtain
-\[
-  S(\GO^{\pm,\circ}(2n,\FF_q))
-  \le q^{n^2 + 1} (1 - q^{-1})(1 + q^{-2}) \frac{(q+1)(q^3 + q^2 - q + 1)}{(q^2 - 2)(q^2 + 1)}
-  = q^{n^2 + 1} C_{\mathrm{GO}}(q).
-\]
-By \eqref{eq:rat-go}, this gives
-\[
-  S(\GO^{\pm,\circ}(2n,\FF_q))
-  < q^{n^2 + 1}\Bigl(1 + \frac{1}{q}\Bigr)^2
-  = q^{n^2 - 1}(q+1)^2
-  \le q^{n^2 - n}(q+1)^{n+1},
-\]
-since $q^{n-1} \le (q+1)^{n-1}$ for all $n \ge 2$. This establishes \eqref{eq:go-sharp} and the strict conjectured upper bound for all $n \ge 2$.
 
-Combining Cases~1 to~5, equality holds in the upper bound of \eqref{eq:vin-conj} if and only if $\bG(\FF_q) = \GU(1,\FF_{q^2})$. This completes the proof of Theorem~\ref{thm:main}. \qed
+\subsection*{Case 4: \texorpdfstring{$\SO(2n+1,\FF_q)$ ($q$ odd) and $\Sp(2n,\FF_q)$ ($q$ even)}{SO(2n+1, Fq) / Sp(2n, Fq)}}
+Here $d = 2n^2 + n$, $r = n$, $(d-r)/2 = n^2$. By \eqref{eq:S-SO} (for odd $q$) and \eqref{eq:c2-sp} (for even $q$), $S(G) \le O_n(q)$ in both characteristics.
 
-\section{A Disconnected-Center Corollary and Exact Asymptotics}
+For $n = 1$ and all $q \ge 2$: $O_1(q) = q^2 + 1 < q^2 + q = q(q+1)$.
 
-Although the group $\SO^{\pm}(4l,\FF_q)$ ($l \ge 1$, $q$ odd) has disconnected center $\{\pm I\}$ and therefore falls outside the hypotheses of Conjecture~7.2 of \cite{Vi10}, its full character degree sum satisfies the same bound (and in fact a much stronger rank-one bound).
+For $n \ge 2$ and all $q \ge 2$, \eqref{eq:O-bound} and \eqref{eq:rat-quad} give
+\[
+  O_n(q) \le q^{n^2 + n} C_{\mathrm{SO}}(q) < q^{n^2 + n - 2}(q+1)^2 \le q^{n^2}(q+1)^n.
+\]
+For $n \ge 2$ and all $q \ge 3$, \eqref{eq:O-bound} and \eqref{eq:rat-lin} give the sharper linear bound
+\[
+  O_n(q) \le q^{n^2 + n} C_{\mathrm{SO}}(q) < q^{n^2 + n - 1}(q+1) \le q^{n^2}(q+1)^n.
+\]
+This establishes \eqref{eq:so-lin}, \eqref{eq:so-quad}, and strict inequality in \eqref{eq:vin-conj} for all $n \ge 1$ and all prime powers $q \ge 2$.
+
+\subsection*{Case 5: \texorpdfstring{$\GO^{\pm,\circ}(2n,\FF_q)$ ($n \ge 1$, $q \ge 2$)}{GO(2n, Fq) (n >= 1, q >= 2)}}
+Here $d = 2n^2 - n + 1$, $r = n + 1$, $(d-r)/2 = n^2 - n$. By \eqref{eq:S-GO} (odd $q$) and \eqref{eq:c2-GO} (even $q$), we have $S(\GO^{\pm,\circ}(2n,\FF_q)) \le R^{-}(n,q)$ in both characteristics.
+
+\emph{Subcase $n = 1$.} For odd $q \ge 3$, Lemma~\ref{lem:go-n1} gives $S(\GO^{\pm,\circ}(2,\FF_q)) < (q+1)^2$. For even $q \ge 2$, \eqref{eq:c2-GO} gives $R^{-}(1,q) = (q-1)(q+3) = q^2 + 2q - 3 < (q+1)^2$ (and in fact $\GO^{+,\circ}(2,\FF_q) \cong (\FF_q^\times)^2$, $\GO^{-,\circ}(2,\FF_q) \cong \FF_q^\times \times C_{q+1}$, with sums $(q-1)^2$ and $q^2 - 1$, both strictly less than $(q+1)^2$).
+
+\emph{Subcase $n \ge 2$, quadratic bound \eqref{eq:go-quad} (all $q \ge 2$).} Using $q^{n-1}(q^n + 1) q^{(n-1)^2} = q^{n^2}(1 + q^{-n}) \le q^{n^2}(1 + q^{-2})$ and applying Lemma~\ref{lem:gauss} to both parities of $n$ gives the common bound
+\[
+  R^{-}(n,q) \le (q-1) q^{n^2}(1 + q^{-2})\Bigl(C_{\mathrm{even}}(q) + \frac{C_{\mathrm{odd}}^{\ast}(q)}{q}\Bigr)
+  = q^{n^2 + 1} C_{\mathrm{GO}}(q),
+\]
+using $C_{\mathrm{even}}(q) + C_{\mathrm{odd}}^{\ast}(q)/q = \frac{(q+1)(q^3 + q^2 - q + 1)}{(q^2 - 2)(q^2 + 1)}$ and cancelling $q^2 + 1$. By \eqref{eq:rat-quad},
+\[
+  R^{-}(n,q) < q^{n^2 + 1}\Bigl(1 + \frac{1}{q}\Bigr)^2 = q^{n^2 - 1}(q+1)^2 \le q^{n^2 - n}(q+1)^{n+1}.
+\]
+
+\emph{Subcase $n \ge 2$, linear bound \eqref{eq:go-lin} (all $q \ge 3$).}
+\begin{itemize}
+  \item For $n = 2$: direct expansion gives
+  \[
+    R^{-}(2,q) = (q-1)\bigl((q^4 + q^2 + 2) + 2q(q^2 + 1)\bigr)
+    = q^5 + q^4 - q^3 + q^2 - 2,
+  \]
+  and $q^4(q+1) - R^{-}(2,q) = q^3 - q^2 + 2 = q^2(q-1) + 2 > 0$ for all $q \ge 1$.
+  \item For $n \ge 3$: note that $C_{\mathrm{even}}(q) \ge C_{\mathrm{odd}}^{\ast}(q)/q$ for all $q \ge 3$, since $(q^4 + 1) - 2q^3 = q^3(q - 2) + 1 > 0$. Keeping the sharper factor $1 + q^{-n} \le 1 + q^{-3}$ in front of the $E_{n-1}(q)$ term gives
+  \[
+    \frac{R^{-}(n,q)}{q^{n^2 + 1}}
+    \le (1 - q^{-1})\Bigl((1 + q^{-3})C_{\mathrm{even}}(q) + \frac{C_{\mathrm{odd}}^{\ast}(q)}{q}\Bigr)
+  \]
+  in both parities of $n$ (since $q^{-3} C_{\mathrm{odd}}^{\ast}(q)/q \le q^{-3} C_{\mathrm{even}}(q)$ when $n$ is even). By the third inequality of \eqref{eq:rat-lin}, this is strictly less than $1 + q^{-1}$, so $R^{-}(n,q) < q^{n^2}(q+1)$ for all $n \ge 3$ and $q \ge 3$.
+\end{itemize}
+
+\emph{Subcase $n = 2l \ge 2$, bound \eqref{eq:go-4l} (odd $q \ge 3$).} Combining \eqref{eq:S-GO}, \eqref{eq:S-SO4l}, \eqref{eq:E-even}, and the first inequality of \eqref{eq:rat-lin} gives
+\[
+  S(\GO^{\pm,\circ}(4l,\FF_q)) \le (q-1) E_{2l}(q)
+  \le (q-1) q^{4l^2} C_{\mathrm{even}}(q)
+  < (q-1) q^{4l^2}\Bigl(1 + \frac{1}{q}\Bigr)
+  = q^{4l^2 + 1}(1 - q^{-2}).
+\]
+
+Combining Cases~1 to~5, the upper bound in \eqref{eq:vin-conj} is strict except for $\GU(1,\FF_{q^2})$. This proves Theorem~\ref{thm:main}. \qed
+
+\section{A Disconnected-Center Corollary and Fixed-\texorpdfstring{$n$}{n} Asymptotics}
+
+Although $\SO^{\pm}(4l,\FF_q)$ ($l \ge 1$, $q$ odd) has disconnected center $\{\pm I\}$ and lies outside Conjecture~7.1 of \cite{Vi10}, it satisfies a much stronger rank-one upper bound.
 
 \begin{corollary}[Disconnected-center $\SO^{\pm}(4l,\FF_q)$]\label{cor:so4l}
-Let $l \ge 1$ and let $q \ge 3$ be an odd prime power. For $G = \SO^{\pm}(4l,\FF_q)$ (with $d = 8l^2 - 2l$, $r = 2l$, $(d-r)/2 = 4l^2 - 2l$),
+For every integer $l \ge 1$ and every odd prime power $q \ge 3$ (with $d = 8l^2 - 2l$, $r = 2l$, $(d-r)/2 = 4l^2 - 2l$),
 \[
-  S(\SO^{\pm}(4l,\FF_q)) = E_{2l}(q)
-  < q^{4l^2 - 1}(q+1)
-  < q^{4l^2 - 2l}(q+1)^{2l}
-  = q^{(d-r)/2}(q+1)^r.
+  q^{4l^2 - 2l}(q-1)^{2l} < q^{4l^2} \le S(\SO^{\pm}(4l,\FF_q)) = E_{2l}(q) < q^{4l^2 - 1}(q+1) < q^{4l^2 - 2l}(q+1)^{2l}.
 \]
 \end{corollary}
 
 \begin{proof}
-By \eqref{eq:S-SO4l}, \eqref{eq:E-even}, and \eqref{eq:rat-even-q3},
-\[
-  S(\SO^{\pm}(4l,\FF_q)) = E_{2l}(q)
-  \le q^{4l^2} C_{\mathrm{even}}(q)
-  < q^{4l^2}\Bigl(1 + \frac{1}{q}\Bigr)
-  = q^{4l^2 - 1}(q+1).
-\]
-Since $l \ge 1$ implies $2l - 1 \ge 1$, we have $q^{2l - 1} < (q+1)^{2l - 1}$, so $q^{4l^2 - 1}(q+1) < q^{4l^2 - 2l}(q+1)^{2l}$.
+The lower bound follows from the central term $k = l$ of $E_{2l}(q)$: $E_{2l}(q) \ge q^{4l^2} > q^{4l^2 - 2l}(q-1)^{2l}$. For the upper bound, \eqref{eq:S-SO4l}, \eqref{eq:E-even}, and the first inequality of \eqref{eq:rat-lin} yield $E_{2l}(q) \le q^{4l^2} C_{\mathrm{even}}(q) < q^{4l^2 - 1}(q+1)$. Since $2l - 1 \ge 1$, $q^{2l - 1} < (q+1)^{2l - 1}$, completing the chain.
 \end{proof}
 
-We also record the exact second-order asymptotic expansions as $q \to \infty$ for fixed $n$, which show that the quadratic $(1 + 1/q)^2$ bounds in Theorem~\ref{thm:main} are sharp up to the order of the exponent, with exact leading error terms of order $q^{-2}$ for $\SO(2n+1,\FF_q)$ and $q^{-1}$ for $\Ort^{\pm}(2n,\FF_q)$.
+Finally, we record the exact fixed-$n$ asymptotic expansions as $q \to \infty$ (complementing the fixed-$q$, $n \to \infty$ limits in \cite{FGS16}). Note that part~(3) below describes the full orthogonal groups $\Ort^{\pm}(2n,\FF_q)$ and the upper reduction bound $R^{\pm}(n,q)$, not the connected similitude group $\GO^{\pm,\circ}(2n,\FF_q)$ itself.
 
-\begin{proposition}[Second-order asymptotics]\label{prop:asymp}
-For each fixed integer $n$ as $q \to \infty$:
+\begin{proposition}[Fixed-$n$ asymptotics as $q \to \infty$]\label{prop:asymp}
+Set $t := q^{-1}$. For each fixed integer $n$ as $q \to \infty$:
 \begin{enumerate}
-  \item $O_1(q)/q^2 = 1 + q^{-2}$; for all $n \ge 2$,
-  \[
-    \frac{O_n(q)}{q^{n^2 + n}} = 1 + 2q^{-2} + O_n(q^{-4}),
-  \]
-  and for all $n \ge 4$, $O_n(q)/q^{n^2 + n} = 1 + 2q^{-2} + 3q^{-4} + O_n(q^{-6})$.
+  \item $O_1(q)/q^2 = 1 + t^2$; for all $n \ge 2$, $O_n(q)/q^{n^2+n} = 1 + 2t^2 + O_n(t^4)$; and for all $n \ge 4$, $O_n(q)/q^{n^2+n} = 1 + 2t^2 + 3t^4 + O_n(t^6)$.
   \item For all $m \ge 1$,
   \[
-    \frac{E_{2m}(q)}{q^{4m^2}} = 1 + q^{-2} + O_m(q^{-4}),
+    \frac{E_{2m}(q)}{q^{4m^2}} = 1 + t^2 + O_m(t^4),
     \qquad
-    \frac{E_{2m+1}(q)}{q^{(2m+1)^2}} = 2q^{-1} + 2q^{-3} + O_m(q^{-5}).
+    \frac{E_{2m+1}(q)}{q^{(2m+1)^2}} = 2t + 2t^3 + O_m(t^5).
   \]
-  \item For all $n \ge 2$,
+  \item For all $n \ge 2$ (along odd prime powers $q$),
   \[
-    \frac{S(\Ort^{\pm}(2n,\FF_q))}{q^{n^2}} = 1 + 2q^{-1} + O_n(q^{-2}),
+    \frac{S(\Ort^{\pm}(2n,\FF_q))}{q^{n^2}} = 1 + 2t + t^2 + O_n(t^3),
     \qquad
-    \frac{(q-1)S(\Ort^{\pm}(2n,\FF_q))}{q^{n^2 + 1}} = 1 + q^{-1} - q^{-2} + O_n(q^{-3})
+    \frac{R^{\pm}(n,q)}{q^{n^2 + 1}} = 1 + t - t^2 + O_n(t^3).
   \]
-  (along odd prime powers $q$).
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-For any $0 < k < n$, expanding $\prod_{j=1}^{k} \frac{1 - x^{-(n-k+j)}}{1 - x^{-j}}$ at $x = q^2$ gives
+For any integers $0 < k < n$, expanding $\prod_{j=1}^k \frac{1 - x^{-(n-k+j)}}{1 - x^{-j}}$ at $x = q^2 = t^{-2}$ gives
 \[
-  x^{-k(n-k)}\qbin{n}{k}{x}
-  = 1 + c_{n,k,1} x^{-1} + c_{n,k,2} x^{-2} + O_{n,k}(x^{-3}),
+  x^{-k(n-k)}\qbin{n}{k}{x} = 1 + c_{n,k,1} x^{-1} + c_{n,k,2} x^{-2} + O_{n,k}(x^{-3}),
 \]
-where $c_{n,k,1} = 1$ for all $1 \le k \le n-1$, and $c_{n,k,2} = 2$ whenever $\min(k, n-k) \ge 2$ (and $c_{n,k,2} = 1$ when $\min(k, n-k) = 1$, since then $\qbin{n}{1}{x} = \sum_{j=0}^{n-1} x^j$).
+where $c_{n,k,1} = 1$ for all $1 \le k \le n - 1$, and
+\[
+  c_{n,k,2} = \begin{cases}
+    0, & (n,k) = (2,1), \\
+    1, & \min(k, n-k) = 1 \text{ and } n \ge 3, \\
+    2, & \min(k, n-k) \ge 2.
+  \end{cases}
+\]
+(For $(n,k) = (2,1)$, $x^{-1}\qbin{2}{1}{x} = 1 + x^{-1}$ has zero $x^{-2}$ coefficient; for $\min(k, n-k) = 1$ and $n \ge 3$, $x^{-(n-1)}\qbin{n}{1}{x} = 1 + x^{-1} + x^{-2} + \dots + x^{-(n-1)}$; and for $\min(k, n-k) \ge 2$, the number of partitions of $2$ fitting in a $k \times (n-k)$ box is $p(2) = 2$.)
 
-\emph{(1)} For $n = 1$, $O_1(q)/q^2 = 1 + q^{-2}$. For $n \ge 2$, recall from the proof of Lemma~\ref{lem:gauss} that the exponents of $q^{2k(n-k+1)} \cdot q^{2k(n-k)}$ are $n^2 + n - d_t$ where $d_t = 4t^2 \mp 2t$. The unique maximum is $d_0 = 0$ at $k_0 = \lceil n/2 \rceil$, satisfying $1 \le k_0 \le n - 1$. The unique second-largest exponent is $d_1 = 2$ at $k_1 = m + 1$ (if $n = 2m$) or $k_1 = m$ (if $n = 2m+1$). All other terms have $d_t \ge 6$ except the single term with $d_t = 6$ (if $n \ge 2$ is even, $k = m-1$; if $n \ge 3$ is odd, $k = m+2$). Thus the $q^{-2}$ coefficient is $c_{n,k_0,1} + 1 = 2$ for all $n \ge 2$. When $n \ge 4$, we have $\min(k_0, n-k_0) \ge 2$ and $1 \le k_1 \le n - 1$, so the $q^{-4}$ coefficient is $c_{n,k_0,2} + c_{n,k_1,1} = 2 + 1 = 3$.
+\emph{(1)} For $n = 1$, $O_1(q)/q^2 = 1 + t^2$. For $n \ge 2$, write the exponent of $q^{2k(n-k+1)} \cdot q^{2k(n-k)}$ as $n^2 + n - d_s$ as in the proof of Lemma~\ref{lem:gauss} (using $d_s = 4s^2 - 2s$ if $n = 2m$, and $d_s = 4s^2 + 2s$ if $n = 2m + 1$). The unique minimum is $d_0 = 0$ at $k_0 = \lceil n/2 \rceil \in [1, n-1]$. The unique second-smallest deficit is $2$, occurring at $s = 1$ ($k_1 = m + 1$) if $n = 2m$, and at $s = -1$ ($k_1 = m$) if $n = 2m + 1$. All remaining deficits satisfy $d_s \ge 6$. Hence $[t^2](O_n/q^{n^2+n}) = c_{n,k_0,1} + 1 = 2$ for all $n \ge 2$. When $n \ge 4$, we have $\min(k_0, n - k_0) \ge 2$ and $1 \le k_1 \le n - 1$, so $[t^4](O_n/q^{n^2+n}) = c_{n,k_0,2} + c_{n,k_1,1} = 2 + 1 = 3$.
 
-\emph{(2)} For $E_{2m}(q)/q^{4m^2}$ ($m \ge 1$), the exponents are $4m^2 - 4t^2$. The unique maximum is $t = 0$ ($k = m$), with $1 \le m \le 2m - 1$, giving $1 + q^{-2} + O_m(q^{-4})$; all other terms have $4t^2 \ge 4$. For $E_{2m+1}(q)/q^{(2m+1)^2}$ ($m \ge 1$), the two central terms $k = m$ and $k = m + 1$ each satisfy $1 \le k \le 2m$ and have exponent $(2m+1)^2 - 1$, while all other terms have exponent at most $(2m+1)^2 - 9$. Hence $E_{2m+1}(q)/q^{(2m+1)^2} = 2q^{-1}(1 + q^{-2} + O_m(q^{-4})) = 2q^{-1} + 2q^{-3} + O_m(q^{-5})$.
+\emph{(2)} For $E_{2m}(q)/q^{4m^2}$ ($m \ge 1$), the unique leading term is $k = m \in [1, 2m - 1]$, contributing $1 + t^2 + O_m(t^4)$, while all other terms are $O_m(t^4)$. For $E_{2m+1}(q)/q^{(2m+1)^2}$ ($m \ge 1$), the two central terms $k = m$ and $k = m + 1$ lie in $[1, 2m]$ and contribute $2t(1 + t^2 + O_m(t^4)) = 2t + 2t^3 + O_m(t^5)$, while all other terms have exponent at most $(2m+1)^2 - 9$, contributing $O_m(t^9)$.
 
-\emph{(3)} Substitute part~(2) into \eqref{eq:S-Oeven}: for $n \ge 2$, notice that $q^{n-1}(q^n \mp 1) = q^{2n-1}(1 \mp q^{-n}) = q^{2n-1}(1 + O(q^{-2}))$.
+\emph{(3)} For $n = 2$, direct evaluation gives
+\[
+  \frac{S(\Ort^{\pm}(4,\FF_q))}{q^4}
+  = \frac{(q^4 + q^2 + 2) + 2q(q^2 \mp 1)}{q^4}
+  = 1 + 2t + t^2 \mp 2t^3 + 2t^4,
+\]
+and multiplying by $(1 - t)$ yields $R^{\pm}(2,q)/q^5 = 1 + t - t^2 + O(t^3)$. For $n \ge 3$, since $q^{n-1}(q^n \mp 1) = q^{2n-1}(1 \mp t^n) = q^{2n-1}(1 + O(t^3))$, substituting part~(2) into \eqref{eq:S-Oeven} gives:
 \begin{itemize}
-  \item If $n = 2m \ge 2$, then $E_n(q)/q^{n^2} = 1 + q^{-2} + O_n(q^{-4})$ and $q^{n-1}(q^n \mp 1) E_{n-1}(q)/q^{n^2} = (1 + O(q^{-2}))(2q^{-1} + 2q^{-3} + O_n(q^{-5})) = 2q^{-1} + O_n(q^{-3})$. Adding gives $1 + 2q^{-1} + q^{-2} + O_n(q^{-3})$.
-  \item If $n = 2m+1 \ge 3$, then $E_n(q)/q^{n^2} = 2q^{-1} + O_n(q^{-3})$ and $q^{n-1}(q^n \mp 1) E_{n-1}(q)/q^{n^2} = (1 + O(q^{-3}))(1 + q^{-2} + O_n(q^{-4})) = 1 + q^{-2} + O_n(q^{-3})$. Adding gives $1 + 2q^{-1} + q^{-2} + O_n(q^{-3})$.
+  \item If $n = 2m \ge 4$ (so $n - 1 = 2(m-1) + 1$ with $m - 1 \ge 1$): $(1 + t^2 + O_n(t^4)) + (1 + O(t^4))(2t + 2t^3 + O_n(t^5)) = 1 + 2t + t^2 + O_n(t^3)$.
+  \item If $n = 2m + 1 \ge 3$ (so $n - 1 = 2m$ with $m \ge 1$): $(2t + 2t^3 + O_n(t^5)) + (1 + O(t^3))(1 + t^2 + O_n(t^4)) = 1 + 2t + t^2 + O_n(t^3)$.
 \end{itemize}
-In both parities, $S(\Ort^{\pm}(2n,\FF_q))/q^{n^2} = 1 + 2q^{-1} + q^{-2} + O_n(q^{-3})$, and multiplying by $(q-1)/q = 1 - q^{-1}$ yields
-\[
-  (1 - q^{-1})\bigl(1 + 2q^{-1} + q^{-2} + O_n(q^{-3})\bigr) = 1 + q^{-1} - q^{-2} + O_n(q^{-3}). \qedhere
-\]
+In all cases $n \ge 2$, multiplying by $(q - 1)/q = 1 - t$ yields $(1 - t)(1 + 2t + t^2 + O_n(t^3)) = 1 + t - t^2 + O_n(t^3)$. \qedhere
 \end{proof}
 
 \appendix
 
-\section{Computational Verification and Lean~4.36.0 Formalization}
+\section{Computational Verification and Lean~4.36.0 Formalization}\label{app:verif}
 \sloppy
 
-\subsection{Separation of Analytic Proofs, Exact Computation, Numerical Checks, and Lean Formalization}
+The accompanying public MIT-licensed reproduction repository is hosted at \url{https://github.com/lluiseriksson/vinroot-classical-degree-sums}. It contains all Python verification scripts, JSON summaries, the test suite, the LaTeX/Lean parity checker, the Pure-\texttt{Init} Lean~4.36.0 formalization, the \texttt{SHA256SUMS} integrity manifest (LF line endings), and a GitHub Actions CI workflow that executes every check automatically.
 
-All theorems, lemmas, propositions, and corollaries in Sections~3 to~6 are proved analytically above (taking as given the cited exact character degree sum formulas \cite{Go83,Kl83,Mac95,ThVi07,Vi05,Vi10} and reduction lemma \cite[Lemma~6.1]{Vi10}). No proof in this paper relies on floating-point arithmetic or finite computation. Three independent verification layers corroborate the formulas, inequalities, and arithmetic:
+\subsection{Separation of Analytic Proofs, External Inputs, Exact Computation, Numerical Checks, and Lean}
+
+Every theorem, lemma, proposition, and corollary in Sections~3 to~7 is proved analytically above, taking as external inputs the exact character degree sum formulas \eqref{eq:S-GL} to \eqref{eq:S-SO4l}, the generating functions and total-orthogonality theorems of \cite{FGS16,Vi17,Vi18}, and the Clifford-theoretic upper reduction \eqref{eq:S-GO} from \cite[Lemma~6.1 and eq.~(6.2)]{Vi10}. Three secondary verification layers corroborate the algebraic calculations:
 
 \begin{enumerate}
-  \item \textbf{Exact zero-float Python verifier (\texttt{src/verify\_zero\_float.py}).} Pure standard-library integer and \texttt{Fraction} arithmetic, with AST audit tuple equal to $(0,0,0)$ for (float literals, true-division nodes, forbidden names or imports), enforced by \texttt{pytest -W error}. Exact verification domains:
+  \item \textbf{Exact zero-float Python verifier (\texttt{src/verify\_zero\_float.py}).} Uses exclusively Python integers and \texttt{Fraction} arithmetic (syntax-level AST check for float literals, true-division nodes, and forbidden math/float names or imports returns $(0,0,0)$). Exact verification domains:
   \begin{itemize}
-    \item \emph{Lemma~\ref{lem:qbin}}: all $0 \le k \le n \le 15$ and all
-    \[
-      q \in \mathcal{Q}_{\mathrm{all}} := \{2,3,4,5,7,8,9,11,13,16,25,27,49,101\}
-    \]
-    (1{,}904 instances).
-    \item \emph{Classical families}: $1 \le n \le 15$ over $\mathcal{Q}_{\mathrm{all}}$ for $\GL(n,\FF_q)$ (210), $\GU(n,\FF_{q^2})$ (210), and algebraic $O_n(q)$ (210); $1 \le n \le 15$ over $\mathcal{Q}_{\mathrm{odd}} := \{3,5,7,9,11,13,25,27,49,101\}$ for $\GSp(2n,\FF_q)$ (150), $\SO(2n+1,\FF_q)$ (150), and the Lemma~6.1 RHS for $\GO^{+,\circ}(2n,\FF_q)$ (150) and $\GO^{-,\circ}(2n,\FF_q)$ (150); and $1 \le l \le 7$ over $\mathcal{Q}_{\mathrm{odd}}$ for $\SO^{\pm}(4l,\FF_q)$ (70).
-    \item \emph{Polynomial positivity certificates}: exact equality and positivity of the shifted polynomials in $u = q - 2$ for all integers $q \in [2, 199]$.
-    \item \emph{Brute-force finite matrix group enumerations}: direct enumeration of all matrices and involutions $g^2 = I$ in $\SO(3,\FF_q)$, $\GO^{+,\circ}(2,\FF_q)$, $\GO^{-,\circ}(2,\FF_q)$, $\Ort^{+}(2,\FF_q)$, and $\Ort^{-}(2,\FF_q)$ for $q \in \{3,5,7\}$ (15 concrete groups, exact match with \eqref{eq:S-SO}, \eqref{eq:S-Oeven}, and Lemma~\ref{lem:go-n1}).
+    \item \emph{Lemma~\ref{lem:qbin}}: $0 \le k \le n \le 15$, $q \in \mathcal{Q}_{\mathrm{all}} := \{2,3,4,5,7,8,9,11,13,16,25,27,49,101\}$ (1{,}904 instances).
+    \item \emph{Closed formulas and bounds}: $1 \le n \le 15$ over $\mathcal{Q}_{\mathrm{all}}$ for $\GL$ (210), $\GU$ (210), and algebraic $O_n(q)$ (210, including linear bound for $q \ge 3$); $1 \le n \le 15$ over $\mathcal{Q}_{\mathrm{odd}} := \{3,5,7,9,11,13,25,27,49,101\}$ for $\GSp$ (150), $\SO$ (150), $R^{+}(n,q)$ (150), and $R^{-}(n,q)$ (150, including linear bound for $n \ge 2$); and $1 \le l \le 7$ over $\mathcal{Q}_{\mathrm{odd}}$ for $\SO^{\pm}(4l,\FF_q)$ and $(q-1)E_{2l}(q)$ (70).
+    \item \emph{Shifted polynomial certificates}: exact equality and positivity of all $u = q - 2$ identities for $q \in [2,199]$ and all $v = q - 3$ identities for $q \in [3,199]$.
+    \item \emph{Small finite matrix group enumerations ($q \in \{3,5,7\}$, 15 groups)}: separate invariants are verified for each family:
+    \begin{itemize}
+      \item For $\SO(3,\FF_q)$ and $\Ort^{\pm}(2,\FF_q)$ (9 groups, all characters real with Frobenius-Schur indicator $+1$ by \cite{Go85}): brute-force matrix enumeration of $|G|$ and the involution count $I(G) = |\{g \in G \mid g^2 = I\}|$ (matching $O_1(q)$ and \eqref{eq:S-Oeven}).
+      \item For $\GO^{+,\circ}(2,\FF_q)$ and $\GO^{-,\circ}(2,\FF_q)$ (6 groups, abelian with non-real characters in general): brute-force matrix enumeration confirming exact abelian structure and group order $|G| = (q-1)^2$ or $q^2 - 1$, hence $S(G) = |G|$ (not $I(G)$).
+    \end{itemize}
   \end{itemize}
-  \item \textbf{High-precision numerical cross-check (\texttt{src/hp\_check.py}).} A 50-decimal-place \texttt{mpmath} script evaluates the rational bounding gaps for $q \in \{2,3,5,7,9,11,13,25,49,101,1009\}$ and finite sums for selected $(n,q)$. This is a \emph{numerical cross-check only} and does not prove exactness.
-  \item \textbf{Symbolic parity and test suite (\texttt{tests/test\_vinroot.py}, \texttt{src/check\_tex\_parity.py}).} Verifies the AST cleanliness of \texttt{src/verify\_zero\_float.py}, all SymPy rational/polynomial identities, the exact $q \to \infty$ series expansions of Proposition~\ref{prop:asymp}, the $\GSp(2,\FF_q) = \GL(2,\FF_q)$ coincidence, concrete irrep-degree sums for $\GL(3,\FF_2)$, $\SO(3,\FF_3)$, and $\SO(3,\FF_5)$, exact cell-by-cell parity of Table~\ref{tab:samples}, and exact declaration-name parity of Table~\ref{tab:lean} against \texttt{lean/AuditAxioms.lean}.
+  \item \textbf{High-precision numerical cross-check (\texttt{src/hp\_check.py}).} A 50-decimal-place \texttt{mpmath} script cross-checks the rational bounding gaps for $q \in \{2,3,5,7,9,11,13,25,49,101,1009\}$ and finite sums for selected $(n,q)$. This is a \emph{numerical cross-check only} and does not prove exactness.
+  \item \textbf{Symbolic tests and LaTeX parity checker (\texttt{tests/test\_vinroot.py}, \texttt{src/check\_tex\_parity.py}).} Verifies all SymPy rational and polynomial identities, the fixed-$n$ series expansions of Proposition~\ref{prop:asymp} (including $c_2(2,1) = 0$), exact cell-by-cell parity of Table~\ref{tab:samples}, \emph{verbatim parsing and SymPy verification of every shifted polynomial in Lemma~\ref{lem:rat}}, and declaration-name parity of Table~\ref{tab:lean} against \texttt{lean/AuditAxioms.lean}.
 \end{enumerate}
 
 \begin{table}[ht]
 \centering
-\caption{Exact sample values for $\SO(2n+1,\FF_q)$ and the Lemma~6.1 RHS upper bound $R^{\pm}(n,q) := (q-1)S(\Ort^{\pm}(2n,\FF_q))$ for $\GO^{\pm,\circ}(2n,\FF_q)$. Here $B_{\mathrm{sharp}}^{\mathrm{SO}}(n,q) = q^{n^2+n-2}(q+1)^2$ for $n \ge 2$ (and $q(q+1)$ for $n=1$), $B_{\mathrm{conj}}^{\mathrm{SO}}(n,q) = q^{n^2}(q+1)^n$, and $B_{\mathrm{conj}}^{\mathrm{GO}}(n,q) = q^{n^2-n}(q+1)^{n+1}$. Verified verbatim by \texttt{src/check\_tex\_parity.py}.}
+\caption{Exact sample values for $S(\SO(2n+1,\FF_q))$ and the upper reduction bounds $R^{\pm}(n,q) := (q-1)\bigl(E_n(q) + q^{n-1}(q^n \mp 1)E_{n-1}(q)\bigr)$ for $\GO^{\pm,\circ}(2n,\FF_q)$. Here $B_{\mathrm{quad}}^{\mathrm{SO}} = q^{n^2+n-2}(q+1)^2$ for $n \ge 2$ (and $q(q+1)$ for $n=1$), $B_{\mathrm{conj}}^{\mathrm{SO}} = q^{n^2}(q+1)^n$, and $B_{\mathrm{conj}}^{\mathrm{GO}} = q^{n^2-n}(q+1)^{n+1}$. Verified verbatim by \texttt{src/check\_tex\_parity.py}.}
 \label{tab:samples}
 \scriptsize
 \begin{tabular}{@{}rrrrrrrr@{}}
 \toprule
-$n$ & $q$ & $S(\SO)$ & $B_{\mathrm{sharp}}^{\mathrm{SO}}$ & $B_{\mathrm{conj}}^{\mathrm{SO}}$ & $R^{+}(n,q)$ & $R^{-}(n,q)$ & $B_{\mathrm{conj}}^{\mathrm{GO}}$ \\
+$n$ & $q$ & $S(\SO)$ & $B_{\mathrm{quad}}^{\mathrm{SO}}$ & $B_{\mathrm{conj}}^{\mathrm{SO}}$ & $R^{+}(n,q)$ & $R^{-}(n,q)$ & $B_{\mathrm{conj}}^{\mathrm{GO}}$ \\
 \midrule
 1 & 3 & 10 & 12 & 12 & 8 & 12 & 16 \\
 1 & 5 & 26 & 30 & 30 & 24 & 32 & 36 \\
@@ -573,20 +618,22 @@ $n$ & $q$ & $S(\SO)$ & $B_{\mathrm{sharp}}^{\mathrm{SO}}$ & $B_{\mathrm{conj}}^{
 
 \subsection{Pure-\texttt{Init} Lean~4.36.0 Formalization}
 
-The file \texttt{lean/VinrootClassical.lean} compiles with \texttt{warningAsError := true} in Lean~4.36.0 using only the core \texttt{Init} library (zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}) and is checked externally in fresh mode by \texttt{leanchecker}. All 29 declarations audited in \texttt{lean/AuditAxioms.lean} are proved for arbitrary natural-number parameters in their stated domains and are listed verbatim in Table~\ref{tab:lean}. Note that \texttt{lean} proves the algebraic inequalities unconditionally for any integer function $b(k)$ satisfying the defining $q$-binomial identity $b(k)\prod_{j=1}^{k}(x^j-1) = \prod_{j=1}^{k}(x^{n-k+j}-1)$; the link from the exact character degree sum formulas \eqref{eq:S-GL} to \eqref{eq:S-SO4l} to the groups themselves is taken from the cited literature.
+The file \texttt{lean/VinrootClassical.lean} compiles in Lean~4.36.0 with \texttt{warningAsError := true}, zero Mathlib dependencies, zero \texttt{sorry}, and zero \texttt{native\_decide}, and is replayed from scratch through Lean's kernel via \texttt{leanchecker} in fresh mode (note that fresh-mode replay validates the environment within Lean's own kernel implementation).
+
+\textbf{Exact scope limitations.} All Lean theorems are proved over \texttt{Nat} (not real $q$); theorems involving Gaussian binomial sums are quantified conditionally over any function $b : \mathbb{N} \to \mathbb{N}$ satisfying the defining identity $b(k)\prod_{j=1}^k(x^j-1) = \prod_{j=1}^k(x^{n-k+j}-1)$; finite groups, character theory, the generating-function comparisons of Section~\ref{sec:even}, Lemma~\ref{lem:go-n1}, and Proposition~\ref{prop:asymp} are not formalized in Lean. Table~\ref{tab:lean} lists all 35 audited declaration names verbatim (column~2 summarizes each statement informally) together with the standard Lean axioms reported by \texttt{lean/AuditAxioms.lean}. Notice that eight theorems use \texttt{Classical.choice} (a standard Lean foundational axiom, via \texttt{by\_cases}/classical reasoning); the remaining 27 use only \texttt{propext} and \texttt{Quot.sound}.
 
 \begin{table}[ht]
 \centering
-\caption{All 29 declarations in \texttt{VinrootClassical} audited by \texttt{lean/AuditAxioms.lean} (Pure-\texttt{Init} Lean~4.36.0, warnings-as-errors enabled, verified by \texttt{leanchecker} in fresh mode).}
+\caption{All 35 declaration names in \texttt{VinrootClassical} audited by \texttt{lean/AuditAxioms.lean} (Pure-\texttt{Init} Lean~4.36.0, warnings-as-errors enabled, replayed by \texttt{leanchecker} in fresh mode).}
 \label{tab:lean}
 \scriptsize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lll@{}}
 \toprule
-Declaration & Scope / Statement & Axioms \\
+Declaration name (verbatim) & Informal statement summary (over \texttt{Nat}) & Reported axioms \\
 \midrule
 \texttt{qbin\_upper\_bound\_cleared} & $(x-2)\prod(x^{n-k+j}-1) \le (x-1)x^{k(n-k)}\prod(x^j-1)$, $x \ge 2, k \le n$ & \texttt{propext, Quot.sound} \\
-\texttt{qbin\_upper\_bound} & $(x-2)b \le (x-1)x^{k(n-k)}$ for defining identity of $\qbin{n}{k}{x}$ & \texttt{propext, Quot.sound} \\
+\texttt{qbin\_upper\_bound} & $(x-2)b \le (x-1)x^{k(n-k)}$ assuming defining identity of $\qbin{n}{k}{x}$ & \texttt{propext, Quot.sound} \\
 \texttt{denom\_lower\_bound} & $(x-2)x^{k(k+1)/2} \le (x-1)\prod_{j=1}^k(x^j-1)$, $x \ge 2$ & \texttt{propext, Quot.sound} \\
 \texttt{geom\_pow\_sum\_eq} & $(r-1)\sum_{j=0}^{m-1} r^j + 1 = r^m$, $r \ge 1$ & \texttt{propext, Quot.sound} \\
 \texttt{tail\_step4\_bound} & $(q^4-1)\sum_{t=1}^m q^{A-4t} \le q^A$, $4m \le A, q \ge 1$ & \texttt{propext, Quot.sound} \\
@@ -598,22 +645,28 @@ Declaration & Scope / Statement & Axioms \\
 \texttt{c\_so\_lt\_target} & Cleared-denominator $C_{\mathrm{SO}}(q) < (1+1/q)^2$, $q \ge 2$ & \texttt{propext, Quot.sound} \\
 \texttt{c\_go\_lt\_target} & Cleared-denominator $C_{\mathrm{GO}}(q) < (1+1/q)^2$, $q \ge 2$ & \texttt{propext, Quot.sound} \\
 \texttt{c\_even\_lt\_one\_plus\_inv\_q} & Cleared-denominator $C_{\mathrm{even}}(q) < 1+1/q$, $q \ge 3$ & \texttt{propext, Quot.sound} \\
+\texttt{even\_v3\_poly\_eq} & Exact $v = q-3$ identity $v^4+11v^3+44v^2+72v+34$ & \texttt{propext, Quot.sound} \\
+\texttt{c\_so\_lt\_one\_plus\_inv\_q} & Cleared-denominator $C_{\mathrm{SO}}(q) < 1+1/q$, $q \ge 3$ & \texttt{propext, Quot.sound} \\
 \texttt{so\_sharp\_le\_conj} & $q^{n^2+n-2}(q+1)^2 \le q^{n^2}(q+1)^n$, $n \ge 2, q \ge 2$ & \texttt{propext, Quot.sound} \\
 \texttt{go\_sharp\_le\_conj} & $q^{n^2-1}(q+1)^2 \le q^{n^2-n}(q+1)^{n+1}$, $n \ge 1, q \ge 2$ & \texttt{propext, Quot.sound} \\
 \texttt{so\_n1\_bound} & $q^2+1 < q(q+1)$ for all $q \ge 2$ & \texttt{propext, Quot.sound} \\
 \texttt{go\_n1\_plus\_bound} & $(q-1)^2 < (q+1)^2$ for all $q \ge 2$ & \texttt{propext, Quot.sound} \\
 \texttt{go\_n1\_minus\_bound} & $q^2-1 < (q+1)^2$ for all $q \ge 2$ & \texttt{propext, Quot.sound} \\
-\texttt{gl\_bound\_all\_n\_q} & $S(\GL(n,\FF_q)) < q^{n(n-1)/2}(q+1)^n$, $n \ge 1, q \ge 2$ & \texttt{propext, Quot.sound} \\
-\texttt{u\_bound\_all\_n\_q} & $S(\GU(n,\FF_{q^2})) \le q^{n(n-1)/2}(q+1)^n$, $n \ge 0, q \ge 2$ & \texttt{propext, Quot.sound} \\
+\texttt{gl\_bound\_all\_n\_q} & $\prod(q^i-\varepsilon_i) < q^{n(n-1)/2}(q+1)^n$, $n \ge 1, q \ge 2$ & \texttt{propext, Quot.sound} \\
+\texttt{u\_bound\_all\_n\_q} & $\prod(q^i+\varepsilon_i) \le q^{n(n-1)/2}(q+1)^n$, $n \ge 0, q \ge 2$ & \texttt{propext, Quot.sound} \\
 \texttt{u\_eq\_iff\_n1} & Equality in \texttt{u\_bound\_all\_n\_q} iff $n=1$, $n \ge 1, q \ge 2$ & \texttt{propext, Quot.sound} \\
-\texttt{gsp\_bound\_all\_n\_q} & $2S(\GSp(2n,\FF_q)) < 2q^{n^2}(q+1)^{n+1}$, $n \ge 1, q \ge 2$ & \texttt{propext, Quot.sound} \\
+\texttt{gsp\_bound\_all\_n\_q} & Arithmetic product bound $2S_{\mathrm{GSp}} < 2q^{n^2}(q+1)^{n+1}$ (group link: odd $q$) & \texttt{propext, Quot.sound} \\
 \texttt{even\_sum\_even\_bound} & $(q^2-2)(q^2+1)E_{2m}(q) \le q^{4m^2}(q^4+1)$, $m \ge 0, q \ge 2$ & \texttt{propext, Quot.sound} \\
-\texttt{even\_sum\_odd\_bound} & $(q^2-2)(q^2+1)E_{2m+1}(q) \le 2q^{(2m+1)^2+3}$, $m \ge 0, q \ge 2$ & \texttt{propext, Quot.sound} \\
+\texttt{even\_sum\_odd\_bound} & $(q^2-2)(q^2+1)E_{2m+1}(q) \le 2q^{(2m+1)^2+3}$ (simplified $C_{\mathrm{odd}}^{\ast}$), $m \ge 0, q \ge 2$ & \texttt{propext, Quot.sound} \\
+\texttt{go\_n2\_lin\_bound} & $R^{-}(2,q) < q^4(q+1)$, $q \ge 1$ & \texttt{propext, Quot.sound} \\
+\texttt{go\_even\_4l\_bound\_all\_ge1} & $(q-1)E_{2l}(q) + q^{4l^2-1} < q^{4l^2+1}$, $l \ge 1, q \ge 3$ & \texttt{propext, Classical.choice, Quot.sound} \\
 \texttt{so\_4l\_bound\_all\_ge1} & $E_{2l}(q) < q^{4l^2-2l}(q+1)^{2l}$, $l \ge 1, q \ge 3$ & \texttt{propext, Classical.choice, Quot.sound} \\
 \texttt{odd\_sum\_bound\_all\_ge2} & $O_n(q) < q^{n^2+n-2}(q+1)^2$, $n \ge 2, q \ge 2$ & \texttt{propext, Classical.choice, Quot.sound} \\
 \texttt{so\_conj\_bound\_all\_ge1} & $O_n(q) < q^{n^2}(q+1)^n$, $n \ge 1, q \ge 2$ & \texttt{propext, Classical.choice, Quot.sound} \\
-\texttt{go\_rhs\_bound\_all\_ge2} & Lemma~6.1 RHS $< q^{n^2-1}(q+1)^2$, $n \ge 2, q \ge 2$ & \texttt{propext, Classical.choice, Quot.sound} \\
-\texttt{go\_conj\_bound\_all\_ge2} & Lemma~6.1 RHS $< q^{n^2-n}(q+1)^{n+1}$, $n \ge 2, q \ge 2$ & \texttt{propext, Classical.choice, Quot.sound} \\
+\texttt{so\_lin\_bound\_all\_ge1} & $O_n(q) < q^{n^2+n-1}(q+1)$, $n \ge 1, q \ge 3$ & \texttt{propext, Classical.choice, Quot.sound} \\
+\texttt{go\_rhs\_bound\_all\_ge2} & $R^{-}(n,q) < q^{n^2-1}(q+1)^2$, $n \ge 2, q \ge 2$ & \texttt{propext, Classical.choice, Quot.sound} \\
+\texttt{go\_conj\_bound\_all\_ge2} & $R^{-}(n,q) < q^{n^2-n}(q+1)^{n+1}$, $n \ge 2, q \ge 2$ & \texttt{propext, Classical.choice, Quot.sound} \\
+\texttt{go\_lin\_bound\_all\_ge3} & $R^{-}(n,q) < q^{n^2}(q+1)$, $n \ge 3, q \ge 3$ & \texttt{propext, Classical.choice, Quot.sound} \\
 \bottomrule
 \end{tabular}%
 }
@@ -627,11 +680,17 @@ R.~W.~Carter, \emph{Finite Groups of Lie Type: Conjugacy Classes and Complex Cha
 \bibitem{DiMi91}
 F.~Digne and J.~Michel, \emph{Representations of Finite Groups of Lie Type}, London Math. Soc. Student Texts 21, Cambridge Univ. Press, Cambridge, 1991.
 
+\bibitem{FGS16}
+J.~Fulman, R.~Guralnick, and D.~Stanton, Asymptotics of the number of involutions in finite classical groups, arXiv:1602.03611 (2016).
+
 \bibitem{Go83}
 R.~Gow, Properties of the characters of the finite general linear group related to the transpose-inverse involution, \emph{Proc. London Math. Soc.} (3) \textbf{47} (1983), no.~3, 493-506.
 
 \bibitem{Go85}
 R.~Gow, Real representations of the finite orthogonal and symplectic groups of odd characteristic, \emph{J. Algebra} \textbf{96} (1985), no.~1, 249-274.
+
+\bibitem{JiVi11}
+F.~Jiang and C.~R.~Vinroot, A semi-recursion for the number of involutions in special orthogonal groups over finite fields, \emph{Finite Fields Appl.} \textbf{17} (2011), 532-551 (DOI: 10.1016/j.ffa.2011.03.002).
 
 \bibitem{Kl83}
 A.~A.~Klyachko, Models for complex representations of the groups $\GL(n,q)$, \emph{Mat. Sb. (N.S.)} \textbf{120(162)} (1983), no.~3, 371-386.
@@ -642,6 +701,9 @@ E.~Kowalski, \emph{The Large Sieve and Its Applications: Arithmetic Geometry, Ra
 \bibitem{Mac95}
 I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford Univ. Press, New York, 1995.
 
+\bibitem{SpZa13}
+P.~Spiga and A.~Zalesski, A uniform upper bound for the character degree sums and Gelfand-Graev-like characters for finite simple groups, arXiv:1302.1384 (2013).
+
 \bibitem{ThVi07}
 N.~Thiem and C.~R.~Vinroot, On the characteristic map of finite unitary groups, \emph{Adv. Math.} \textbf{210} (2007), no.~2, 707-732.
 
@@ -649,7 +711,13 @@ N.~Thiem and C.~R.~Vinroot, On the characteristic map of finite unitary groups, 
 C.~R.~Vinroot, Twisted Frobenius-Schur indicators of finite symplectic groups, \emph{J. Algebra} \textbf{293} (2005), no.~1, 279-311.
 
 \bibitem{Vi10}
-C.~R.~Vinroot, Character degree sums and real representations of finite classical groups of odd characteristic, \emph{J. Algebra Appl.} \textbf{9} (2010), no.~4, 633-658 (arXiv:0908.2398v1, DOI: 10.1142/S0219498810004129).
+C.~R.~Vinroot, Character degree sums and real representations of finite classical groups of odd characteristic, \emph{J. Algebra Appl.} \textbf{9} (2010), no.~4, 633-658 (arXiv:0908.2398v1, DOI: 10.1142/S0219498810004166).
+
+\bibitem{Vi17}
+C.~R.~Vinroot, Real representations of finite symplectic groups over fields of characteristic two, arXiv:1708.07176 (2017).
+
+\bibitem{Vi18}
+C.~R.~Vinroot, Totally orthogonal finite simple groups, arXiv:1811.05343 (2018).
 
 \end{thebibliography}
 

@@ -1819,4 +1819,634 @@ theorem so_conj_bound_all_ge1 (n q : Nat) (hn : 1 ≤ n) (hq : 2 ≤ q) (b : Nat
   · exact Nat.lt_of_lt_of_le (odd_sum_bound_all_ge2 n q (by omega) hq b hb)
       (so_sharp_le_conj n q (by omega) hq)
 
+/-- Exact power expansions for `v + 3` so linear-bound certificates close cleanly. -/
+private theorem sq_v3 (v : Nat) : (v + 3) ^ 2 = v ^ 2 + 6 * v + 9 := by
+  have h : (v + 3) * (v + 3) = v * v + 6 * v + 9 := by
+    rw [Nat.mul_add, Nat.add_mul, Nat.add_mul]; omega
+  simpa [Nat.pow_succ, Nat.pow_zero] using h
+
+private theorem cube_v3 (v : Nat) : (v + 3) ^ 3 = v ^ 3 + 9 * v ^ 2 + 27 * v + 27 := by
+  have h1 : (v + 3) ^ 3 = (v + 3) ^ 2 * (v + 3) := Nat.pow_succ _ 2
+  rw [h1, sq_v3, Nat.mul_add, Nat.add_mul, Nat.add_mul]
+  have h2 : v ^ 2 * v = v ^ 3 := (Nat.pow_succ v 2).symm
+  have h3 : (6 * v) * v = 6 * v ^ 2 := by
+    rw [Nat.mul_assoc, show v * v = v ^ 2 by simp [Nat.pow_succ]]
+  rw [h2, h3]; omega
+
+private theorem pow4_v3 (v : Nat) :
+    (v + 3) ^ 4 = v ^ 4 + 12 * v ^ 3 + 54 * v ^ 2 + 108 * v + 81 := by
+  have h1 : (v + 3) ^ 4 = (v + 3) ^ 3 * (v + 3) := Nat.pow_succ _ 3
+  rw [h1, cube_v3, Nat.mul_add, Nat.add_mul, Nat.add_mul, Nat.add_mul]
+  have h2 : v ^ 3 * v = v ^ 4 := (Nat.pow_succ v 3).symm
+  have h3 : (9 * v ^ 2) * v = 9 * v ^ 3 := by rw [Nat.mul_assoc, ← Nat.pow_succ v 2]
+  have h4 : (27 * v) * v = 27 * v ^ 2 := by
+    rw [Nat.mul_assoc, show v * v = v ^ 2 by simp [Nat.pow_succ]]
+  rw [h2, h3, h4]; omega
+
+private theorem pow5_v3 (v : Nat) :
+    (v + 3) ^ 5 = v ^ 5 + 15 * v ^ 4 + 90 * v ^ 3 + 270 * v ^ 2 + 405 * v + 243 := by
+  have h1 : (v + 3) ^ 5 = (v + 3) ^ 4 * (v + 3) := Nat.pow_succ _ 4
+  rw [h1, pow4_v3, Nat.mul_add, Nat.add_mul, Nat.add_mul, Nat.add_mul, Nat.add_mul]
+  have h2 : v ^ 4 * v = v ^ 5 := (Nat.pow_succ v 4).symm
+  have h3 : (12 * v ^ 3) * v = 12 * v ^ 4 := by rw [Nat.mul_assoc, ← Nat.pow_succ v 3]
+  have h4 : (54 * v ^ 2) * v = 54 * v ^ 3 := by rw [Nat.mul_assoc, ← Nat.pow_succ v 2]
+  have h5 : (108 * v) * v = 108 * v ^ 2 := by
+    rw [Nat.mul_assoc, show v * v = v ^ 2 by simp [Nat.pow_succ]]
+  rw [h2, h3, h4, h5]; omega
+
+private theorem pow6_v3 (v : Nat) :
+    (v + 3) ^ 6 = v ^ 6 + 18 * v ^ 5 + 135 * v ^ 4 + 540 * v ^ 3 + 1215 * v ^ 2 + 1458 * v + 729 := by
+  have h1 : (v + 3) ^ 6 = (v + 3) ^ 5 * (v + 3) := Nat.pow_succ _ 5
+  rw [h1, pow5_v3, Nat.mul_add, Nat.add_mul, Nat.add_mul, Nat.add_mul, Nat.add_mul, Nat.add_mul]
+  have h2 : v ^ 5 * v = v ^ 6 := (Nat.pow_succ v 5).symm
+  have h3 : (15 * v ^ 4) * v = 15 * v ^ 5 := by rw [Nat.mul_assoc, ← Nat.pow_succ v 4]
+  have h4 : (90 * v ^ 3) * v = 90 * v ^ 4 := by rw [Nat.mul_assoc, ← Nat.pow_succ v 3]
+  have h5 : (270 * v ^ 2) * v = 270 * v ^ 3 := by rw [Nat.mul_assoc, ← Nat.pow_succ v 2]
+  have h6 : (405 * v) * v = 405 * v ^ 2 := by
+    rw [Nat.mul_assoc, show v * v = v ^ 2 by simp [Nat.pow_succ]]
+  rw [h2, h3, h4, h5, h6]; omega
+
+/-- Linear-bound polynomial positivity for `C_even(q) < 1 + 1/q` (`q ≥ 3`) in `v = q - 3`:
+`q^4 - q^3 - q^2 - 3q - 2 = v^4 + 11v^3 + 44v^2 + 72v + 34 > 0`. -/
+theorem even_v3_poly_eq (v : Nat) :
+    (v + 3) ^ 3 + (v + 3) ^ 2 + 3 * (v + 3) + 2 +
+      (v ^ 4 + 11 * v ^ 3 + 44 * v ^ 2 + 72 * v + 34) = (v + 3) ^ 4 := by
+  rw [pow4_v3, cube_v3, sq_v3]; omega
+
+/-- Linear-bound polynomial positivity for `C_SO(q) < 1 + 1/q` (`q ≥ 3`) in `v = q - 3`:
+`q^5 - 2q^4 - q^3 - q^2 - 2q - 1 = v^5 + 13v^4 + 65v^3 + 152v^2 + 154v + 38 > 0`. -/
+theorem so_lin_poly_pos (q : Nat) (hq : 3 ≤ q) :
+    2 * q ^ 4 + q ^ 3 + q ^ 2 + 2 * q + 1 < q ^ 5 := by
+  obtain ⟨v, rfl⟩ := (⟨q - 3, by omega⟩ : ∃ v, q = v + 3)
+  rw [pow5_v3, pow4_v3, cube_v3, sq_v3]; omega
+
+/-- Cleared-denominator inequality `C_SO(q) < 1 + 1/q` for all `q ≥ 3`. -/
+theorem c_so_lt_one_plus_inv_q (q : Nat) (hq : 3 ≤ q) :
+    q ^ 6 + q ^ 4 + 1 < (q + 1) * q * (q ^ 2 - 2) * (q ^ 2 + 1) + q ^ 2 := by
+  have hpos := so_lin_poly_pos q hq
+  have hq2_ge9 : 9 ≤ q ^ 2 := by
+    have : 9 ≤ q * q := Nat.mul_le_mul hq hq
+    simpa [Nat.pow_succ] using this
+  have hq3 : q ^ 3 = q * q ^ 2 := by
+    calc q ^ 3 = q ^ 2 * q := Nat.pow_succ q 2
+      _ = q * q ^ 2 := Nat.mul_comm _ _
+  have hq4 : q ^ 4 = q ^ 2 * q ^ 2 := by rw [← Nat.pow_add]
+  have hq5 : q ^ 5 = q * q ^ 4 := by
+    calc q ^ 5 = q ^ 4 * q := Nat.pow_succ q 4
+      _ = q * q ^ 4 := Nat.mul_comm _ _
+  have hq6 : q ^ 6 = q * q ^ 5 := by
+    calc q ^ 6 = q ^ 5 * q := Nat.pow_succ q 5
+      _ = q * q ^ 5 := Nat.mul_comm _ _
+  have hp : (q ^ 2 - 2) * (q ^ 2 + 1) = q ^ 4 - (q ^ 2 + 2) := by
+    have : (q ^ 2 - 2) * (q ^ 2 + 1) + (q ^ 2 + 2) = q ^ 4 := by
+      rw [Nat.mul_add, Nat.mul_one, Nat.sub_mul, ← hq4]
+      have : 2 * q ^ 2 ≤ q ^ 4 := by rw [hq4]; exact Nat.mul_le_mul_right _ (by omega)
+      omega
+    omega
+  have hsub_le : q ^ 2 + 2 ≤ q ^ 4 := by
+    have : 9 * q ^ 2 ≤ q ^ 4 := by rw [hq4]; exact Nat.mul_le_mul_right _ hq2_ge9
+    omega
+  have hstep1 : ((q + 1) * q) * (q ^ 4 - (q ^ 2 + 2)) + ((q + 1) * q) * (q ^ 2 + 2) =
+      ((q + 1) * q) * q ^ 4 := by
+    rw [← Nat.mul_add, Nat.sub_add_cancel hsub_le]
+  have hqq1 : (q + 1) * q = q ^ 2 + q := by rw [Nat.add_mul, Nat.one_mul]; simp [Nat.pow_succ]
+  have hterm1 : (q ^ 2 + q) * q ^ 4 = q ^ 6 + q ^ 5 := by
+    rw [Nat.add_mul, ← hq5]
+    have : q ^ 2 * q ^ 4 = q ^ 6 := by rw [← Nat.pow_add]
+    rw [this]
+  have hterm2 : (q ^ 2 + q) * (q ^ 2 + 2) = q ^ 4 + q ^ 3 + 2 * q ^ 2 + 2 * q := by
+    rw [Nat.mul_add, Nat.add_mul, Nat.add_mul, ← hq4, ← hq3]; omega
+  rw [Nat.mul_assoc ((q + 1) * q), hp]
+  rw [hqq1]
+  rw [hqq1] at hstep1
+  omega
+
+/-- Linear uniform bound for `SO(2n+1, F_q)` (all `n ≥ 1`, all `q ≥ 3`):
+`O_n(q) < q^(n^2 + n - 1) * (q + 1)`. -/
+theorem so_lin_bound_all_ge1 (n q : Nat) (hn : 1 ≤ n) (hq : 3 ≤ q) (b : Nat → Nat)
+    (hb : ∀ k, k ≤ n →
+      b k * prodPowSubOne (q * q) 1 k = prodPowSubOne (q * q) (n - k + 1) k) :
+    sumRange (fun k => q ^ (2 * k * (n - k + 1)) * b k) (n + 1) <
+      q ^ (n * n + n - 1) * (q + 1) := by
+  by_cases h1 : n = 1
+  · subst h1
+    have hb0 : b 0 = 1 := by
+      have h := hb 0 (by omega); simp [prodPowSubOne] at h; exact h
+    have hb1 : b 1 = 1 := by
+      have h := hb 1 (by omega); simp [prodPowSubOne] at h
+      have hpos : 0 < q * q - 1 := by have : 9 ≤ q * q := Nat.mul_le_mul hq hq; omega
+      exact Nat.eq_of_mul_eq_mul_right hpos (by simpa using h)
+    simp only [sumRange, hb0, hb1, Nat.mul_zero, Nat.zero_add, Nat.sub_self, Nat.mul_one]
+    have hsq : q ^ 2 = q * q := by simp [Nat.pow_succ]
+    have hp0 : q ^ (0 * (1 - 0 + 1)) = 1 := by simp
+    have hpow1 : q ^ (1 * 1 + 1 - 1) = q := by show q ^ 1 = q; exact Nat.pow_one q
+    rw [hp0, hpow1]
+    have hnb := so_n1_bound q (by omega)
+    omega
+  · have hn2 : 2 ≤ n := by omega
+    have hq2_eq : q ^ 2 = q * q := by simp [Nat.pow_succ]
+    have hq2_ge9 : 9 ≤ q ^ 2 := by rw [hq2_eq]; exact Nat.mul_le_mul hq hq
+    have hstep1 : (q ^ 2 - 2) * sumRange (fun k => q ^ (2 * k * (n - k + 1)) * b k) (n + 1) ≤
+        (q ^ 2 - 1) * sumRange (fun k => q ^ (4 * k * (n - k) + 2 * k)) (n + 1) := by
+      rw [sumRange_mul_left, sumRange_mul_left]
+      refine sumRange_le (fun k hk => ?_)
+      have hkle : k ≤ n := by omega
+      have hqb := qbin_upper_bound (x := q * q) (n := n) (k := k) (b := b k)
+        (by omega) hkle (hb k hkle)
+      rw [← hq2_eq] at hqb
+      have hpow_eq : (q ^ 2) ^ (k * (n - k)) = q ^ (2 * k * (n - k)) := by
+        rw [← Nat.pow_mul]; congr 1; exact (Nat.mul_assoc 2 k (n - k)).symm
+      rw [hpow_eq] at hqb
+      have hmul := Nat.mul_le_mul_left (q ^ (2 * k * (n - k + 1))) hqb
+      have hexp_eq : 2 * k * (n - k + 1) + 2 * k * (n - k) = 4 * k * (n - k) + 2 * k := by
+        have : 2 * k * (n - k + 1) = 2 * k * (n - k) + 2 * k := by rw [Nat.mul_add, Nat.mul_one]
+        have h4 : 2 * k * (n - k) + 2 * k * (n - k) = 4 * k * (n - k) := by
+          have : 2 * (2 * k * (n - k)) = 4 * k * (n - k) := by
+            rw [← Nat.mul_assoc, ← Nat.mul_assoc]
+          omega
+        omega
+      calc (q ^ 2 - 2) * (q ^ (2 * k * (n - k + 1)) * b k)
+          = q ^ (2 * k * (n - k + 1)) * ((q ^ 2 - 2) * b k) := by ac_rfl
+        _ ≤ q ^ (2 * k * (n - k + 1)) * ((q ^ 2 - 1) * q ^ (2 * k * (n - k))) := hmul
+        _ = (q ^ 2 - 1) * (q ^ (2 * k * (n - k + 1)) * q ^ (2 * k * (n - k))) := by ac_rfl
+        _ = (q ^ 2 - 1) * q ^ (4 * k * (n - k) + 2 * k) := by rw [← Nat.pow_add, hexp_eq]
+    let N := n * n + n
+    have hN_ge6 : 6 ≤ N := by have : 4 ≤ n * n := Nat.mul_le_mul hn2 hn2; omega
+    have hgauss_clean : (q ^ 4 - 1) * sumRange (fun k => q ^ (4 * k * (n - k) + 2 * k)) (n + 1) + q ^ N ≤
+        q ^ (N - 2) * (q ^ 6 + q ^ 4 + 1) := by
+      have hq4_ge1 : 1 ≤ q ^ 4 := Nat.one_le_pow 4 q (by omega)
+      have hmid_comb : (q ^ 4 - 1) * q ^ N + q ^ (N + 2) + q ^ (N - 2) + q ^ N =
+          q ^ (N - 2) * (q ^ 6 + q ^ 4 + 1) := by
+        have h1 : (q ^ 4 - 1) * q ^ N + q ^ N = q ^ 4 * q ^ N := sub_one_mul_add hq4_ge1 (q ^ N)
+        have h2 : q ^ (N - 2) * q ^ 6 = q ^ (N + 4) := by rw [← Nat.pow_add]; congr 1; omega
+        have h3 : q ^ (N - 2) * q ^ 4 = q ^ (N + 2) := by rw [← Nat.pow_add]; congr 1; omega
+        have h4 : q ^ 4 * q ^ N = q ^ (N + 4) := by rw [← Nat.pow_add, Nat.add_comm]
+        rw [Nat.mul_add, Nat.mul_add, Nat.mul_one, h2, h3]; omega
+      have hpar : n % 2 = 0 ∨ n % 2 = 1 := by omega
+      cases hpar with
+      | inl hev =>
+        let m := n / 2
+        have hm_eq : n = 2 * m := by omega
+        have hm_ge1 : 1 ≤ m := by omega
+        have hsplit : sumRange (fun k => q ^ (4 * k * (n - k) + 2 * k)) (n + 1) =
+            sumRange (fun k => q ^ (4 * k * (n - k) + 2 * k)) m + q ^ N +
+            sumRange (fun i => q ^ (4 * (m + 1 + i) * (n - (m + 1 + i)) + 2 * (m + 1 + i))) m := by
+          have ha : n + 1 = (m + 1) + m := by omega
+          rw [ha, sumRange_split, sumRange]
+          have hmid_exp : 4 * m * (n - m) + 2 * m = N := by
+            have : n - m = m := by omega
+            rw [this]; simp only [N, hm_eq]
+            have : 4 * m * m = (2 * m) * (2 * m) := by
+              calc 4 * m * m = (2 * 2) * (m * m) := by rw [Nat.mul_assoc]
+                _ = (2 * m) * (2 * m) := by ac_rfl
+            rw [this]
+          rw [hmid_exp]
+        have hleft_le : sumRange (fun k => q ^ (4 * k * (n - k) + 2 * k)) m ≤
+            sumRange (fun t => q ^ (N - 2 - 4 * (t + 1))) m := by
+          rw [sumRange_rev]
+          refine sumRange_le (fun t ht => ?_)
+          apply Nat.pow_le_pow_right (by omega)
+          have h1 : m - 1 - t = m - (t + 1) := by omega
+          have h2 : n - (m - (t + 1)) = m + (t + 1) := by omega
+          rw [h1, h2]
+          have hid := exp_so_even_minus m (t + 1) (by omega)
+          have hin := tail_so_plus_ineq (t + 1) (by omega)
+          simp only [N, hm_eq] at *; omega
+        have hright_le : sumRange (fun i => q ^ (4 * (m + 1 + i) * (n - (m + 1 + i)) + 2 * (m + 1 + i))) m ≤
+            sumRange (fun t => q ^ (N + 2 - 4 * (t + 1))) m := by
+          refine sumRange_le (fun t ht => ?_)
+          apply Nat.pow_le_pow_right (by omega)
+          have h1 : m + 1 + t = m + (t + 1) := by omega
+          have h2 : n - (m + (t + 1)) = m - (t + 1) := by omega
+          rw [h1, h2]
+          have hid := exp_so_even_plus m (t + 1) (by omega)
+          have hin := tail_so_minus_ineq (t + 1) (by omega)
+          simp only [N, hm_eq] at *; omega
+        have h4m_N2 : 4 * m ≤ N - 2 := by
+          have hN_val : N = 4 * (m * m) + 2 * m := by
+            simp only [N, hm_eq]
+            have : (2 * m) * (2 * m) = 4 * (m * m) := by ac_rfl
+            rw [this]
+          have hmm : m ≤ m * m := by
+            calc m = m * 1 := (Nat.mul_one m).symm
+              _ ≤ m * m := Nat.mul_le_mul_left m hm_ge1
+          have h2m_ge2 : 2 ≤ 2 * m := by omega
+          omega
+        have htb_l := tail_step4_bound (q := q) (A := N - 2) (m := m) (by omega) h4m_N2
+        have htb_r := tail_step4_bound (q := q) (A := N + 2) (m := m) (by omega) (by omega)
+        rw [hsplit]
+        calc (q ^ 4 - 1) * (sumRange (fun k => q ^ (4 * k * (n - k) + 2 * k)) m + q ^ N +
+                sumRange (fun i => q ^ (4 * (m + 1 + i) * (n - (m + 1 + i)) + 2 * (m + 1 + i))) m) + q ^ N
+            = (q ^ 4 - 1) * q ^ N +
+                (q ^ 4 - 1) * sumRange (fun i => q ^ (4 * (m + 1 + i) * (n - (m + 1 + i)) + 2 * (m + 1 + i))) m +
+                (q ^ 4 - 1) * sumRange (fun k => q ^ (4 * k * (n - k) + 2 * k)) m + q ^ N := by
+                simp only [Nat.mul_add]; omega
+          _ ≤ (q ^ 4 - 1) * q ^ N + q ^ (N + 2) + q ^ (N - 2) + q ^ N := by
+                have hl := Nat.le_trans (Nat.mul_le_mul_left _ hleft_le) htb_l
+                have hr := Nat.le_trans (Nat.mul_le_mul_left _ hright_le) htb_r
+                omega
+          _ = q ^ (N - 2) * (q ^ 6 + q ^ 4 + 1) := hmid_comb
+      | inr hodd =>
+        let m := n / 2
+        have hm_eq : n = 2 * m + 1 := by omega
+        have hm_ge1 : 1 ≤ m := by omega
+        have hsplit : sumRange (fun k => q ^ (4 * k * (n - k) + 2 * k)) (n + 1) =
+            sumRange (fun k => q ^ (4 * k * (n - k) + 2 * k)) (m + 1) + q ^ N +
+            sumRange (fun i => q ^ (4 * (m + 2 + i) * (n - (m + 2 + i)) + 2 * (m + 2 + i))) m := by
+          have ha : n + 1 = (m + 2) + m := by omega
+          rw [ha, sumRange_split, sumRange]
+          have hmid_exp : 4 * (m + 1) * (n - (m + 1)) + 2 * (m + 1) = N := by
+            have hid := exp_so_odd_minus m 0 (by omega)
+            simp only [Nat.sub_zero, Nat.add_zero, Nat.mul_zero] at hid
+            have hsub : n - (m + 1) = m := by omega
+            rw [hsub]; simpa [N, hm_eq] using hid
+          rw [hmid_exp]
+        have hleft_le : sumRange (fun k => q ^ (4 * k * (n - k) + 2 * k)) (m + 1) ≤
+            sumRange (fun t => q ^ (N + 2 - 4 * (t + 1))) (m + 1) := by
+          rw [sumRange_rev]
+          refine sumRange_le (fun t ht => ?_)
+          apply Nat.pow_le_pow_right (by omega)
+          have h1 : m + 1 - 1 - t = m + 1 - (t + 1) := by omega
+          have h2 : n - (m + 1 - (t + 1)) = m + (t + 1) := by omega
+          rw [h1, h2]
+          have hid := exp_so_odd_minus m (t + 1) (by omega)
+          have hin := tail_so_minus_ineq (t + 1) (by omega)
+          simp only [N, hm_eq] at *; omega
+        have hright_le : sumRange (fun i => q ^ (4 * (m + 2 + i) * (n - (m + 2 + i)) + 2 * (m + 2 + i))) m ≤
+            sumRange (fun t => q ^ (N - 2 - 4 * (t + 1))) m := by
+          refine sumRange_le (fun t ht => ?_)
+          apply Nat.pow_le_pow_right (by omega)
+          have h1 : m + 2 + t = m + 1 + (t + 1) := by omega
+          have h2 : n - (m + 1 + (t + 1)) = m - (t + 1) := by omega
+          rw [h1, h2]
+          have hid := exp_so_odd_plus m (t + 1) (by omega)
+          have hin := tail_so_plus_ineq (t + 1) (by omega)
+          simp only [N, hm_eq] at *; omega
+        have hN_val : N = 4 * (m * m + m) + 2 * (m + 1) := by
+          simp only [N, hm_eq]
+          rw [Nat.mul_add, Nat.add_mul, Nat.add_mul, Nat.mul_add]
+          have : (2 * m) * (2 * m) = 4 * (m * m) := by ac_rfl
+          omega
+        have htb_l := tail_step4_bound (q := q) (A := N + 2) (m := m + 1) (by omega) (by omega)
+        have htb_r := tail_step4_bound (q := q) (A := N - 2) (m := m) (by omega) (by omega)
+        rw [hsplit]
+        calc (q ^ 4 - 1) * (sumRange (fun k => q ^ (4 * k * (n - k) + 2 * k)) (m + 1) + q ^ N +
+                sumRange (fun i => q ^ (4 * (m + 2 + i) * (n - (m + 2 + i)) + 2 * (m + 2 + i))) m) + q ^ N
+            = (q ^ 4 - 1) * q ^ N +
+                (q ^ 4 - 1) * sumRange (fun k => q ^ (4 * k * (n - k) + 2 * k)) (m + 1) +
+                (q ^ 4 - 1) * sumRange (fun i => q ^ (4 * (m + 2 + i) * (n - (m + 2 + i)) + 2 * (m + 2 + i))) m + q ^ N := by
+                simp only [Nat.mul_add]; omega
+          _ ≤ (q ^ 4 - 1) * q ^ N + q ^ (N + 2) + q ^ (N - 2) + q ^ N := by
+                have hl := Nat.le_trans (Nat.mul_le_mul_left _ hleft_le) htb_l
+                have hr := Nat.le_trans (Nat.mul_le_mul_left _ hright_le) htb_r
+                omega
+          _ = q ^ (N - 2) * (q ^ 6 + q ^ 4 + 1) := hmid_comb
+    have hfac : (q ^ 2 - 1) * (q ^ 2 + 1) = q ^ 4 - 1 := by
+      have h2 : q ^ 4 = q ^ 2 * q ^ 2 := by rw [← Nat.pow_add]
+      have hle : q ^ 2 ≤ q ^ 4 := by rw [h2]; exact Nat.le_mul_of_pos_left _ (by omega)
+      have : (q ^ 2 - 1) * (q ^ 2 + 1) + 1 = q ^ 4 := by
+        rw [Nat.mul_add, Nat.mul_one, Nat.sub_mul, Nat.one_mul, ← h2]; omega
+      omega
+    have hso := c_so_lt_one_plus_inv_q q hq
+    have hpos_pow : 0 < q ^ (N - 2) := Nat.pow_pos (by omega)
+    have hN_eq : q ^ (N - 2) * q ^ 2 = q ^ N := by rw [← Nat.pow_add]; congr 1; omega
+    have hN1_eq : q ^ (N - 2) * q = q ^ (N - 1) := by
+      calc q ^ (N - 2) * q = q ^ (N - 2) * q ^ 1 := by rw [Nat.pow_one]
+        _ = q ^ (N - 1) := by rw [← Nat.pow_add]; congr 1; omega
+    have hcomb_all : (q ^ 2 - 1) * ((q ^ 2 - 2) * (q ^ 2 + 1) *
+        sumRange (fun k => q ^ (2 * k * (n - k + 1)) * b k) (n + 1)) +
+        (q ^ 2 - 1) * q ^ N <
+        (q ^ 2 - 1) * ((q ^ 2 - 2) * (q ^ 2 + 1) * (q ^ (N - 1) * (q + 1))) +
+        (q ^ 2 - 1) * q ^ N := by
+      have hl : (q ^ 2 - 1) * ((q ^ 2 - 2) * (q ^ 2 + 1) *
+          sumRange (fun k => q ^ (2 * k * (n - k + 1)) * b k) (n + 1)) +
+          (q ^ 2 - 1) * q ^ N ≤
+          (q ^ 2 - 1) * (q ^ (N - 2) * (q ^ 6 + q ^ 4 + 1)) := by
+        calc (q ^ 2 - 1) * ((q ^ 2 - 2) * (q ^ 2 + 1) *
+                sumRange (fun k => q ^ (2 * k * (n - k + 1)) * b k) (n + 1)) +
+                (q ^ 2 - 1) * q ^ N
+            = ((q ^ 2 - 1) * (q ^ 2 + 1)) *
+                ((q ^ 2 - 2) * sumRange (fun k => q ^ (2 * k * (n - k + 1)) * b k) (n + 1)) +
+                (q ^ 2 - 1) * q ^ N := by ac_rfl
+          _ ≤ ((q ^ 2 - 1) * (q ^ 2 + 1)) *
+                ((q ^ 2 - 1) * sumRange (fun k => q ^ (4 * k * (n - k) + 2 * k)) (n + 1)) +
+                (q ^ 2 - 1) * q ^ N :=
+                Nat.add_le_add_right (Nat.mul_le_mul_left _ hstep1) _
+          _ = (q ^ 2 - 1) * ((q ^ 4 - 1) * sumRange (fun k => q ^ (4 * k * (n - k) + 2 * k)) (n + 1) + q ^ N) := by
+                rw [hfac, Nat.mul_add]; ac_rfl
+          _ ≤ (q ^ 2 - 1) * (q ^ (N - 2) * (q ^ 6 + q ^ 4 + 1)) :=
+                Nat.mul_le_mul_left _ hgauss_clean
+      have hlt := Nat.mul_lt_mul_of_pos_left hso hpos_pow
+      have hmul := Nat.mul_lt_mul_of_pos_left hlt (by omega : 0 < q ^ 2 - 1)
+      have hr : (q ^ 2 - 1) * (q ^ (N - 2) * (q ^ 6 + q ^ 4 + 1)) <
+          (q ^ 2 - 1) * ((q ^ 2 - 2) * (q ^ 2 + 1) * (q ^ (N - 1) * (q + 1))) +
+          (q ^ 2 - 1) * q ^ N := by
+        calc (q ^ 2 - 1) * (q ^ (N - 2) * (q ^ 6 + q ^ 4 + 1))
+            < (q ^ 2 - 1) * (q ^ (N - 2) * ((q + 1) * q * (q ^ 2 - 2) * (q ^ 2 + 1) + q ^ 2)) := hmul
+          _ = (q ^ 2 - 1) * ((q ^ 2 - 2) * (q ^ 2 + 1) * ((q ^ (N - 2) * q) * (q + 1))) +
+                (q ^ 2 - 1) * (q ^ (N - 2) * q ^ 2) := by
+                rw [Nat.mul_add, Nat.mul_add]; ac_rfl
+          _ = (q ^ 2 - 1) * ((q ^ 2 - 2) * (q ^ 2 + 1) * (q ^ (N - 1) * (q + 1))) +
+                (q ^ 2 - 1) * q ^ N := by rw [hN1_eq, hN_eq]
+      exact Nat.lt_of_le_of_lt hl hr
+    have hc1 := Nat.lt_of_add_lt_add_right hcomb_all
+    have hc2 := Nat.lt_of_mul_lt_mul_left hc1
+    exact Nat.lt_of_mul_lt_mul_left hc2
+
+/-- Linear bound for `GO^{±,o}(4, F_q)` Lemma 6.1 RHS (`n = 2`, all `q ≥ 1`):
+`(q - 1) * (q^4 + 2q^3 + q^2 + 2q + 2) < q^4 * (q + 1)`. -/
+theorem go_n2_lin_bound (q : Nat) (hq : 1 ≤ q) :
+    (q - 1) * (q ^ 4 + 2 * q ^ 3 + q ^ 2 + 2 * q + 2) < q ^ 4 * (q + 1) := by
+  have h1 : (q - 1) * (q ^ 4 + 2 * q ^ 3 + q ^ 2 + 2 * q + 2) +
+      (q ^ 4 + 2 * q ^ 3 + q ^ 2 + 2 * q + 2) = q ^ 5 + 2 * q ^ 4 + q ^ 3 + 2 * q ^ 2 + 2 * q := by
+    rw [sub_one_mul_add hq]
+    have hq5 : q * q ^ 4 = q ^ 5 := by
+      calc q * q ^ 4 = q ^ 4 * q := Nat.mul_comm _ _
+        _ = q ^ 5 := (Nat.pow_succ q 4).symm
+    have hq4 : q * q ^ 3 = q ^ 4 := by
+      calc q * q ^ 3 = q ^ 3 * q := Nat.mul_comm _ _
+        _ = q ^ 4 := (Nat.pow_succ q 3).symm
+    have hq3 : q * q ^ 2 = q ^ 3 := by
+      calc q * q ^ 2 = q ^ 2 * q := Nat.mul_comm _ _
+        _ = q ^ 3 := (Nat.pow_succ q 2).symm
+    have hq2 : q * q = q ^ 2 := by simp [Nat.pow_succ]
+    simp only [Nat.mul_add]
+    rw [hq5, Nat.mul_left_comm q 2 (q ^ 3), hq4, hq3, Nat.mul_left_comm q 2 q, hq2, Nat.mul_comm q 2]
+  have hr : q ^ 4 * (q + 1) = q ^ 5 + q ^ 4 := by rw [Nat.mul_add, Nat.mul_one, ← Nat.pow_succ]
+  have hq3_ge : q ^ 2 ≤ q ^ 3 := by
+    have : q ^ 2 * 1 ≤ q ^ 2 * q := Nat.mul_le_mul_left _ hq
+    simpa [Nat.pow_succ] using this
+  omega
+
+/-- Linear-bound polynomial positivity for `GO^{±,o}(2n, F_q)` (`n ≥ 3`, `q ≥ 3`) in `v = q - 3`:
+`q^6 - 2q^5 - 2q^4 - q^3 - q + 1 = v^6 + 16v^5 + 103v^4 + 335v^3 + 558v^2 + 404v + 52 > 0`. -/
+theorem go_n3_lin_poly_pos (q : Nat) (hq : 3 ≤ q) :
+    2 * q ^ 5 + 2 * q ^ 4 + q ^ 3 + q < q ^ 6 + 1 := by
+  obtain ⟨v, rfl⟩ := (⟨q - 3, by omega⟩ : ∃ v, q = v + 3)
+  rw [pow6_v3, pow5_v3, pow4_v3, cube_v3]; omega
+
+/-- Linear uniform bound for `GO^{±,o}(2n, F_q)` Lemma 6.1 RHS for ALL `n ≥ 3`, ALL `q ≥ 3`:
+`(q - 1) * (E_n(q) + q^(n-1) * (q^n + 1) * E_{n-1}(q)) < q^(n^2) * (q + 1)`. -/
+theorem go_lin_bound_all_ge3 (n q : Nat) (hn : 3 ≤ n) (hq : 3 ≤ q) (b1 b2 : Nat → Nat)
+    (hb1 : ∀ k, k ≤ n →
+      b1 k * prodPowSubOne (q * q) 1 k = prodPowSubOne (q * q) (n - k + 1) k)
+    (hb2 : ∀ k, k ≤ n - 1 →
+      b2 k * prodPowSubOne (q * q) 1 k = prodPowSubOne (q * q) (n - 1 - k + 1) k) :
+    (q - 1) * (sumRange (fun k => q ^ (2 * k * (n - k)) * b1 k) (n + 1) +
+      q ^ (n - 1) * (q ^ n + 1) *
+        sumRange (fun k => q ^ (2 * k * (n - 1 - k)) * b2 k) n) <
+      q ^ (n * n) * (q + 1) := by
+  have hq2_ge9 : 9 ≤ q ^ 2 := by
+    have : 9 ≤ q * q := Nat.mul_le_mul hq hq
+    simpa [Nat.pow_succ] using this
+  let D := (q ^ 2 - 2) * (q ^ 2 + 1)
+  have hD_pos : 0 < D := Nat.mul_pos (by omega) (by omega)
+  let E_n := sumRange (fun k => q ^ (2 * k * (n - k)) * b1 k) (n + 1)
+  let E_n1 := sumRange (fun k => q ^ (2 * k * (n - 1 - k)) * b2 k) n
+  have hA_ge_B : 2 * q ^ 3 ≤ q ^ 4 + 1 := by
+    have h1 : 3 * q ^ 3 ≤ q ^ 4 := by
+      have : q ^ 3 * 3 ≤ q ^ 3 * q := Nat.mul_le_mul_left _ hq
+      simpa [Nat.pow_succ, Nat.mul_comm] using this
+    omega
+  have hqnp1_le : q ^ (n - 1) * (q ^ n + 1) * q ^ ((n - 1) * (n - 1)) * q ^ 3 ≤
+      q ^ (n * n) * (q ^ 3 + 1) := by
+    have hexp_n : (n - 1) + (n - 1) * (n - 1) + n = n * n := by
+      cases n with
+      | zero => omega
+      | succ m =>
+        simp only [Nat.add_sub_cancel]
+        rw [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.one_mul]; omega
+    have hexp_n3 : (n - 1) + (n - 1) * (n - 1) + 3 ≤ n * n := by omega
+    calc q ^ (n - 1) * (q ^ n + 1) * q ^ ((n - 1) * (n - 1)) * q ^ 3
+        = q ^ ((n - 1) + (n - 1) * (n - 1) + n) * q ^ 3 +
+            q ^ ((n - 1) + (n - 1) * (n - 1) + 3) := by
+            rw [Nat.mul_add, Nat.add_mul, Nat.add_mul, Nat.mul_one]
+            simp only [← Nat.pow_add]; congr 1 <;> congr 1 <;> omega
+      _ ≤ q ^ (n * n) * q ^ 3 + q ^ (n * n) := by
+            rw [hexp_n]; exact Nat.add_le_add_left (Nat.pow_le_pow_right (by omega) hexp_n3) _
+      _ = q ^ (n * n) * (q ^ 3 + 1) := by rw [Nat.mul_add, Nat.mul_one]
+  -- Key bound: D * q^3 * (E_n + q^(n-1)*(q^n+1)*E_n1) ≤ q^(n^2) * (q^7 + 2*q^6 + q^4 + q^3 + 1)
+  have hsum_bound : D * q ^ 3 * (E_n + q ^ (n - 1) * (q ^ n + 1) * E_n1) ≤
+      q ^ (n * n) * (q ^ 7 + 2 * q ^ 6 + q ^ 4 + q ^ 3 + 1) := by
+    have hpar : n % 2 = 0 ∨ n % 2 = 1 := by omega
+    cases hpar with
+    | inl hev_n =>
+      let m := n / 2
+      have hm_eq : n = 2 * m := by omega
+      have hEn : D * E_n ≤ q ^ (n * n) * (q ^ 4 + 1) := by
+        have h := even_sum_even_bound m q (by omega) b1 (fun k hk => by rw [← hm_eq]; exact hb1 k (by omega))
+        have hE_eq : sumRange (fun k => q ^ (2 * k * (2 * m - k)) * b1 k) (2 * m + 1) = E_n := by
+          simp only [E_n, hm_eq]
+        rw [hE_eq, ← hm_eq] at h; exact h
+      have hEn1 : D * E_n1 ≤ q ^ ((n - 1) * (n - 1)) * (2 * q ^ 3) := by
+        have hm1 : n - 1 = 2 * (m - 1) + 1 := by omega
+        have h := even_sum_odd_bound (m - 1) q (by omega) b2 (fun k hk => by rw [← hm1]; exact hb2 k (by omega))
+        have hE1_eq : sumRange (fun k => q ^ (2 * k * (2 * (m - 1) + 1 - k)) * b2 k) (2 * (m - 1) + 2) = E_n1 := by
+          simp only [E_n1, hm1]; congr 1; omega
+        rw [hE1_eq, ← hm1] at h
+        calc D * E_n1 ≤ 2 * q ^ ((n - 1) * (n - 1) + 3) := h
+          _ = q ^ ((n - 1) * (n - 1)) * (2 * q ^ 3) := by rw [Nat.pow_add]; ac_rfl
+      calc D * q ^ 3 * (E_n + q ^ (n - 1) * (q ^ n + 1) * E_n1)
+          = q ^ 3 * (D * E_n) + q ^ (n - 1) * (q ^ n + 1) * q ^ 3 * (D * E_n1) := by
+              rw [Nat.mul_add]; ac_rfl
+        _ ≤ q ^ 3 * (q ^ (n * n) * (q ^ 4 + 1)) +
+              (q ^ (n - 1) * (q ^ n + 1) * q ^ ((n - 1) * (n - 1)) * q ^ 3) * (2 * q ^ 3) := by
+              refine Nat.add_le_add (Nat.mul_le_mul_left _ hEn) ?_
+              have hre : q ^ (n - 1) * (q ^ n + 1) * q ^ 3 * (D * E_n1) ≤
+                  q ^ (n - 1) * (q ^ n + 1) * q ^ 3 * (q ^ ((n - 1) * (n - 1)) * (2 * q ^ 3)) :=
+                Nat.mul_le_mul_left _ hEn1
+              have heq : q ^ (n - 1) * (q ^ n + 1) * q ^ 3 * (q ^ ((n - 1) * (n - 1)) * (2 * q ^ 3)) =
+                  (q ^ (n - 1) * (q ^ n + 1) * q ^ ((n - 1) * (n - 1)) * q ^ 3) * (2 * q ^ 3) := by ac_rfl
+              omega
+        _ ≤ q ^ (n * n) * (q ^ 3 * (q ^ 4 + 1)) +
+              q ^ (n * n) * ((q ^ 3 + 1) * (2 * q ^ 3)) := by
+              refine Nat.add_le_add
+                (by
+                  have hre : q ^ 3 * (q ^ (n * n) * (q ^ 4 + 1)) = q ^ (n * n) * (q ^ 3 * (q ^ 4 + 1)) := by ac_rfl
+                  rw [hre]; exact Nat.le_refl _) ?_
+              have hre := Nat.mul_le_mul_right (2 * q ^ 3) hqnp1_le
+              calc (q ^ (n - 1) * (q ^ n + 1) * q ^ ((n - 1) * (n - 1)) * q ^ 3) * (2 * q ^ 3)
+                  ≤ (q ^ (n * n) * (q ^ 3 + 1)) * (2 * q ^ 3) := hre
+                _ = q ^ (n * n) * ((q ^ 3 + 1) * (2 * q ^ 3)) := by rw [Nat.mul_assoc]
+        _ ≤ q ^ (n * n) * (q ^ 7 + 2 * q ^ 6 + q ^ 4 + q ^ 3 + 1) := by
+              rw [← Nat.mul_add]
+              refine Nat.mul_le_mul_left _ ?_
+              have hq7 : q ^ 3 * q ^ 4 = q ^ 7 := by rw [← Nat.pow_add]
+              have hq6 : q ^ 3 * q ^ 3 = q ^ 6 := by rw [← Nat.pow_add]
+              have h1 : q ^ 3 * (q ^ 4 + 1) = q ^ 7 + q ^ 3 := by rw [Nat.mul_add, Nat.mul_one, hq7]
+              have h2 : (q ^ 3 + 1) * (2 * q ^ 3) = 2 * q ^ 6 + 2 * q ^ 3 := by
+                rw [Nat.add_mul, Nat.one_mul, Nat.mul_left_comm, hq6]
+              rw [h1, h2]
+              have hq3_le_q4 : q ^ 3 ≤ q ^ 4 := by
+                have : q ^ 3 * 1 ≤ q ^ 3 * q := Nat.mul_le_mul_left _ (by omega)
+                simpa [Nat.pow_succ] using this
+              omega
+    | inr hodd_n =>
+      let m := n / 2
+      have hm_eq : n = 2 * m + 1 := by omega
+      have hEn : D * E_n ≤ q ^ (n * n) * (2 * q ^ 3) := by
+        have h := even_sum_odd_bound m q (by omega) b1 (fun k hk => by rw [← hm_eq]; exact hb1 k (by omega))
+        have hE_eq : sumRange (fun k => q ^ (2 * k * (2 * m + 1 - k)) * b1 k) (2 * m + 2) = E_n := by
+          simp only [E_n, hm_eq]
+        rw [hE_eq, ← hm_eq] at h
+        calc D * E_n ≤ 2 * q ^ (n * n + 3) := h
+          _ = q ^ (n * n) * (2 * q ^ 3) := by rw [Nat.pow_add]; ac_rfl
+      have hEn1 : D * E_n1 ≤ q ^ ((n - 1) * (n - 1)) * (q ^ 4 + 1) := by
+        have hm1 : n - 1 = 2 * m := by omega
+        have h := even_sum_even_bound m q (by omega) b2 (fun k hk => by rw [← hm1]; exact hb2 k (by omega))
+        have hE1_eq : sumRange (fun k => q ^ (2 * k * (2 * m - k)) * b2 k) (2 * m + 1) = E_n1 := by
+          simp only [E_n1, hm1]; congr 1; omega
+        rw [hE1_eq, ← hm1] at h; exact h
+      calc D * q ^ 3 * (E_n + q ^ (n - 1) * (q ^ n + 1) * E_n1)
+          = q ^ 3 * (D * E_n) + q ^ (n - 1) * (q ^ n + 1) * q ^ 3 * (D * E_n1) := by
+              rw [Nat.mul_add]; ac_rfl
+        _ ≤ q ^ 3 * (q ^ (n * n) * (2 * q ^ 3)) +
+              (q ^ (n - 1) * (q ^ n + 1) * q ^ ((n - 1) * (n - 1)) * q ^ 3) * (q ^ 4 + 1) := by
+              refine Nat.add_le_add (Nat.mul_le_mul_left _ hEn) ?_
+              have hre : q ^ (n - 1) * (q ^ n + 1) * q ^ 3 * (D * E_n1) ≤
+                  q ^ (n - 1) * (q ^ n + 1) * q ^ 3 * (q ^ ((n - 1) * (n - 1)) * (q ^ 4 + 1)) :=
+                Nat.mul_le_mul_left _ hEn1
+              have heq : q ^ (n - 1) * (q ^ n + 1) * q ^ 3 * (q ^ ((n - 1) * (n - 1)) * (q ^ 4 + 1)) =
+                  (q ^ (n - 1) * (q ^ n + 1) * q ^ ((n - 1) * (n - 1)) * q ^ 3) * (q ^ 4 + 1) := by ac_rfl
+              omega
+        _ ≤ q ^ (n * n) * (q ^ 3 * (2 * q ^ 3)) +
+              q ^ (n * n) * ((q ^ 3 + 1) * (q ^ 4 + 1)) := by
+              refine Nat.add_le_add
+                (by
+                  have hre : q ^ 3 * (q ^ (n * n) * (2 * q ^ 3)) = q ^ (n * n) * (q ^ 3 * (2 * q ^ 3)) := by ac_rfl
+                  rw [hre]; exact Nat.le_refl _) ?_
+              have hre := Nat.mul_le_mul_right (q ^ 4 + 1) hqnp1_le
+              calc (q ^ (n - 1) * (q ^ n + 1) * q ^ ((n - 1) * (n - 1)) * q ^ 3) * (q ^ 4 + 1)
+                  ≤ (q ^ (n * n) * (q ^ 3 + 1)) * (q ^ 4 + 1) := hre
+                _ = q ^ (n * n) * ((q ^ 3 + 1) * (q ^ 4 + 1)) := by rw [Nat.mul_assoc]
+        _ = q ^ (n * n) * (q ^ 7 + 2 * q ^ 6 + q ^ 4 + q ^ 3 + 1) := by
+              rw [← Nat.mul_add]; congr 1
+              have hq7 : q ^ 3 * q ^ 4 = q ^ 7 := by rw [← Nat.pow_add]
+              have hq6 : q ^ 3 * q ^ 3 = q ^ 6 := by rw [← Nat.pow_add]
+              have h1 : q ^ 3 * (2 * q ^ 3) = 2 * q ^ 6 := by rw [Nat.mul_left_comm, hq6]
+              have h2 : (q ^ 3 + 1) * (q ^ 4 + 1) = q ^ 7 + q ^ 4 + q ^ 3 + 1 := by
+                rw [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul, hq7]; omega
+              rw [h1, h2]; omega
+  -- Final inequality: (q - 1) * (q^7 + 2*q^6 + q^4 + q^3 + 1) < q^3 * (q + 1) * D
+  have hpoly_final : (q - 1) * (q ^ 7 + 2 * q ^ 6 + q ^ 4 + q ^ 3 + 1) <
+      q ^ 3 * (q + 1) * D := by
+    have hpos := go_n3_lin_poly_pos q hq
+    have hq4 : q ^ 4 = q * q ^ 3 := by
+      calc q ^ 4 = q ^ 3 * q := Nat.pow_succ q 3
+        _ = q * q ^ 3 := Nat.mul_comm _ _
+    have hq5 : q ^ 5 = q * q ^ 4 := by
+      calc q ^ 5 = q ^ 4 * q := Nat.pow_succ q 4
+        _ = q * q ^ 4 := Nat.mul_comm _ _
+    have hq6 : q ^ 6 = q * q ^ 5 := by
+      calc q ^ 6 = q ^ 5 * q := Nat.pow_succ q 5
+        _ = q * q ^ 5 := Nat.mul_comm _ _
+    have hq7 : q ^ 7 = q * q ^ 6 := by
+      calc q ^ 7 = q ^ 6 * q := Nat.pow_succ q 6
+        _ = q * q ^ 6 := Nat.mul_comm _ _
+    have hq8 : q ^ 8 = q * q ^ 7 := by
+      calc q ^ 8 = q ^ 7 * q := Nat.pow_succ q 7
+        _ = q * q ^ 7 := Nat.mul_comm _ _
+    have hlhs : (q - 1) * (q ^ 7 + 2 * q ^ 6 + q ^ 4 + q ^ 3 + 1) +
+        (q ^ 7 + 2 * q ^ 6 + q ^ 4 + q ^ 3 + 1) =
+        q ^ 8 + 2 * q ^ 7 + q ^ 5 + q ^ 4 + q := by
+      rw [sub_one_mul_add (by omega : 1 ≤ q)]
+      simp only [Nat.mul_add, Nat.mul_one]
+      rw [hq8, Nat.mul_left_comm q 2 (q ^ 6), hq7, hq5, hq4]
+    have hD_exp : D + (q ^ 2 + 2) = q ^ 4 := by
+      change (q ^ 2 - 2) * (q ^ 2 + 1) + (q ^ 2 + 2) = q ^ 4
+      have h4' : q ^ 2 * q ^ 2 = q ^ 4 := by rw [← Nat.pow_add]
+      have h2le : 2 * q ^ 2 ≤ q ^ 4 := by rw [← h4']; exact Nat.mul_le_mul_right _ (by omega)
+      rw [Nat.mul_add, Nat.mul_one, Nat.sub_mul, ← h4']; omega
+    have hrhs_exp : q ^ 3 * (q + 1) * D + q ^ 3 * (q + 1) * (q ^ 2 + 2) = q ^ 8 + q ^ 7 := by
+      rw [← Nat.mul_add, hD_exp, Nat.mul_add, Nat.mul_one, Nat.add_mul]
+      have h1 : q ^ 3 * q * q ^ 4 = q ^ 8 := by rw [← Nat.pow_succ, ← Nat.pow_add]
+      have h2 : q ^ 3 * q ^ 4 = q ^ 7 := by rw [← Nat.pow_add]
+      rw [h1, h2]
+    have hsub_t : q ^ 3 * (q + 1) * (q ^ 2 + 2) = q ^ 6 + q ^ 5 + 2 * q ^ 4 + 2 * q ^ 3 := by
+      have ha : q ^ 3 * (q + 1) = q ^ 4 + q ^ 3 := by rw [Nat.mul_add, Nat.mul_one, ← Nat.pow_succ]
+      rw [ha, Nat.add_mul, Nat.mul_add, Nat.mul_add]
+      have h1 : q ^ 4 * q ^ 2 = q ^ 6 := by rw [← Nat.pow_add]
+      have h2 : q ^ 3 * q ^ 2 = q ^ 5 := by rw [← Nat.pow_add]
+      rw [h1, h2]; omega
+    have hstep_pos : q ^ 6 + 2 * q ^ 5 + 2 * q ^ 4 + q ^ 3 + q < q ^ 7 + q ^ 6 + 1 := by
+      have hq6_le_q7 : q ^ 6 ≤ q ^ 7 := by
+        rw [hq7]; exact Nat.le_mul_of_pos_left _ (by omega)
+      omega
+    omega
+  have hstep_final : (D * q ^ 3) * ((q - 1) * (E_n + q ^ (n - 1) * (q ^ n + 1) * E_n1)) <
+      (D * q ^ 3) * (q ^ (n * n) * (q + 1)) := by
+    have hpos_pow : 0 < q ^ (n * n) := Nat.pow_pos (by omega)
+    calc (D * q ^ 3) * ((q - 1) * (E_n + q ^ (n - 1) * (q ^ n + 1) * E_n1))
+        = (q - 1) * (D * q ^ 3 * (E_n + q ^ (n - 1) * (q ^ n + 1) * E_n1)) := by ac_rfl
+      _ ≤ (q - 1) * (q ^ (n * n) * (q ^ 7 + 2 * q ^ 6 + q ^ 4 + q ^ 3 + 1)) :=
+            Nat.mul_le_mul_left _ hsum_bound
+      _ = q ^ (n * n) * ((q - 1) * (q ^ 7 + 2 * q ^ 6 + q ^ 4 + q ^ 3 + 1)) := by ac_rfl
+      _ < q ^ (n * n) * (q ^ 3 * (q + 1) * D) := Nat.mul_lt_mul_of_pos_left hpoly_final hpos_pow
+      _ = (D * q ^ 3) * (q ^ (n * n) * (q + 1)) := by ac_rfl
+  exact Nat.lt_of_mul_lt_mul_left hstep_final
+
+/-- Stronger even-dimension bound for `GO^{±,o}(4l, F_q)` via Vinroot eq. (6.2):
+`(q - 1) * E_{2l}(q) < q^(4l^2 + 1) - q^(4l^2 - 1)` (i.e. `< q^(4l^2 + 1)(1 - q^{-2})`) for `l ≥ 1, q ≥ 3`. -/
+theorem go_even_4l_bound_all_ge1 (l q : Nat) (hl : 1 ≤ l) (hq : 3 ≤ q) (b : Nat → Nat)
+    (hb : ∀ k, k ≤ 2 * l →
+      b k * prodPowSubOne (q * q) 1 k = prodPowSubOne (q * q) (2 * l - k + 1) k) :
+    (q - 1) * sumRange (fun k => q ^ (2 * k * (2 * l - k)) * b k) (2 * l + 1) +
+      q ^ ((2 * l) * (2 * l) - 1) <
+      q ^ ((2 * l) * (2 * l) + 1) := by
+  have hev := even_sum_even_bound l q (by omega) b hb
+  have hc := c_even_lt_one_plus_inv_q q hq
+  have h4l2_eq : (2 * l) * (2 * l) = ((2 * l) * (2 * l) - 1) + 1 := by
+    have h2l : 2 ≤ 2 * l := by omega
+    have : 4 ≤ (2 * l) * (2 * l) := Nat.mul_le_mul h2l h2l
+    omega
+  have hp_eq : q ^ ((2 * l) * (2 * l)) = q ^ ((2 * l) * (2 * l) - 1) * q := by
+    have hs : q ^ ((2 * l) * (2 * l) - 1 + 1) = q ^ ((2 * l) * (2 * l) - 1) * q := Nat.pow_succ q _
+    rw [← h4l2_eq] at hs; exact hs
+  have hp2_eq : q ^ ((2 * l) * (2 * l) + 1) = q ^ ((2 * l) * (2 * l) - 1) * q ^ 2 := by
+    rw [← Nat.pow_add]; congr 1; omega
+  have hsq : q ^ 2 = q * q := by simp [Nat.pow_succ]
+  have hlt_e : sumRange (fun k => q ^ (2 * k * (2 * l - k)) * b k) (2 * l + 1) <
+      q ^ ((2 * l) * (2 * l) - 1) * (q + 1) := by
+    have hpow_pos : 0 < q ^ ((2 * l) * (2 * l) - 1) := Nat.pow_pos (by omega)
+    have hmul1 : q * ((q ^ 2 - 2) * (q ^ 2 + 1) *
+        sumRange (fun k => q ^ (2 * k * (2 * l - k)) * b k) (2 * l + 1)) ≤
+        q ^ ((2 * l) * (2 * l) - 1) * (q * (q ^ 4 + 1)) * q := by
+      calc q * ((q ^ 2 - 2) * (q ^ 2 + 1) *
+              sumRange (fun k => q ^ (2 * k * (2 * l - k)) * b k) (2 * l + 1))
+          ≤ q * (q ^ ((2 * l) * (2 * l)) * (q ^ 4 + 1)) := Nat.mul_le_mul_left q hev
+        _ = q * ((q ^ ((2 * l) * (2 * l) - 1) * q) * (q ^ 4 + 1)) := by rw [hp_eq]
+        _ = q ^ ((2 * l) * (2 * l) - 1) * (q * (q ^ 4 + 1)) * q := by ac_rfl
+    have hmul2 : q ^ ((2 * l) * (2 * l) - 1) * (q * (q ^ 4 + 1)) * q <
+        q ^ ((2 * l) * (2 * l) - 1) * ((q + 1) * (q ^ 2 - 2) * (q ^ 2 + 1)) * q :=
+      Nat.mul_lt_mul_of_pos_right (Nat.mul_lt_mul_of_pos_left hc hpow_pos) (by omega)
+    have hcomb := Nat.lt_of_le_of_lt hmul1 hmul2
+    have hcomb' : (q * (q ^ 2 - 2) * (q ^ 2 + 1)) *
+        sumRange (fun k => q ^ (2 * k * (2 * l - k)) * b k) (2 * l + 1) <
+        (q * (q ^ 2 - 2) * (q ^ 2 + 1)) * (q ^ ((2 * l) * (2 * l) - 1) * (q + 1)) := by
+      calc (q * (q ^ 2 - 2) * (q ^ 2 + 1)) *
+              sumRange (fun k => q ^ (2 * k * (2 * l - k)) * b k) (2 * l + 1)
+          = q * ((q ^ 2 - 2) * (q ^ 2 + 1) *
+              sumRange (fun k => q ^ (2 * k * (2 * l - k)) * b k) (2 * l + 1)) := by ac_rfl
+        _ < q ^ ((2 * l) * (2 * l) - 1) * ((q + 1) * (q ^ 2 - 2) * (q ^ 2 + 1)) * q := hcomb
+        _ = (q * (q ^ 2 - 2) * (q ^ 2 + 1)) * (q ^ ((2 * l) * (2 * l) - 1) * (q + 1)) := by ac_rfl
+    exact Nat.lt_of_mul_lt_mul_left hcomb'
+  have hmul_q1 := Nat.mul_lt_mul_of_pos_left hlt_e (by omega : 0 < q - 1)
+  have hdiff : (q - 1) * (q + 1) + 1 = q ^ 2 := by
+    have hq_le : q ≤ q ^ 2 := by
+      calc q = q * 1 := (Nat.mul_one q).symm
+        _ ≤ q * q := Nat.mul_le_mul_left q (by omega)
+        _ = q ^ 2 := hsq.symm
+    rw [hsq, Nat.mul_add, Nat.mul_one, Nat.sub_mul, Nat.one_mul]
+    rw [hsq] at hq_le
+    omega
+  calc (q - 1) * sumRange (fun k => q ^ (2 * k * (2 * l - k)) * b k) (2 * l + 1) +
+          q ^ ((2 * l) * (2 * l) - 1)
+      < (q - 1) * (q ^ ((2 * l) * (2 * l) - 1) * (q + 1)) +
+          q ^ ((2 * l) * (2 * l) - 1) := Nat.add_lt_add_right hmul_q1 _
+    _ = q ^ ((2 * l) * (2 * l) - 1) * ((q - 1) * (q + 1)) +
+          q ^ ((2 * l) * (2 * l) - 1) * 1 := by
+          rw [Nat.mul_one]; ac_rfl
+    _ = q ^ ((2 * l) * (2 * l) - 1) * ((q - 1) * (q + 1) + 1) := (Nat.mul_add _ _ _).symm
+    _ = q ^ ((2 * l) * (2 * l) + 1) := by rw [hdiff, hp2_eq]
+
 end VinrootClassical

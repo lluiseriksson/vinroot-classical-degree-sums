@@ -1,11 +1,13 @@
-"""Parity checker: parses real LaTeX table cells in paper/main.tex against
-src/results_summary.json and Lean declarations in lean/VinrootClassical.lean.
+"""Parity checker: parses real LaTeX table cells, shifted polynomial certificates,
+and Lean declarations in paper/main.tex against src/results_summary.json, SymPy,
+and lean/AuditAxioms.lean.
 """
 
 import json
 import os
 import re
 import sys
+import sympy as sp
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -51,6 +53,34 @@ def check_sample_table(tex: str, results: dict) -> int:
     return len(parsed)
 
 
+def parse_tex_poly(expr: str, var_name: str):
+    """Parse a simple polynomial in LaTeX (e.g. 'v^4 + 11v^3 + 44v^2 + 72v + 34')."""
+    s = expr.replace(" ", "").replace("{", "").replace("}", "")
+    s = re.sub(r"(\d)(" + var_name + r")", r"\1*\2", s)
+    s = s.replace("^", "**")
+    sym = sp.Symbol(var_name)
+    return sp.sympify(s, locals={var_name: sym})
+
+
+def check_shifted_polys(tex: str) -> int:
+    """Parse and verify every shifted polynomial certificate in Lemma 3.3."""
+    q, u, v = sp.symbols("q u v")
+    checks = [
+        ("2u^5 + 19u^4 + 70u^3 + 122u^2 + 92u + 13", (2 * q ** 5 - q ** 4 - 2 * q ** 3 - 2 * q ** 2 - 4 * q - 3).subs(q, u + 2), "u"),
+        ("u^5 + 10u^4 + 39u^3 + 72u^2 + 58u + 11", (q ** 5 - q ** 3 - 2 * q ** 2 - 2 * q - 1).subs(q, u + 2), "u"),
+        ("v^4 + 11v^3 + 44v^2 + 72v + 34", (q ** 4 - q ** 3 - q ** 2 - 3 * q - 2).subs(q, v + 3), "v"),
+        ("v^5 + 13v^4 + 65v^3 + 152v^2 + 154v + 38", (q ** 5 - 2 * q ** 4 - q ** 3 - q ** 2 - 2 * q - 1).subs(q, v + 3), "v"),
+        ("v^6 + 16v^5 + 103v^4 + 335v^3 + 558v^2 + 404v + 52", (q ** 6 - 2 * q ** 5 - 2 * q ** 4 - q ** 3 - q + 1).subs(q, v + 3), "v"),
+    ]
+    for poly_str, expected, var_name in checks:
+        assert poly_str in tex, f"Expected polynomial {poly_str!r} not found verbatim in paper/main.tex"
+        parsed = parse_tex_poly(poly_str, var_name)
+        assert sp.expand(parsed - expected) == 0, f"Polynomial mismatch for {poly_str}: {sp.expand(parsed - expected)}"
+    # Also forbid the old wrong v^4 expansion
+    assert "42v^2" not in tex and "60v" not in tex
+    return len(checks)
+
+
 def check_lean_table(tex: str, lean_src: str, audit_src: str) -> int:
     m = re.search(r"\\label\{tab:lean\}.*?\\begin\{tabular\}.*?\n(.*?)\\end\{tabular\}", tex, re.S)
     assert m, "Could not find table tab:lean in paper/main.tex"
@@ -81,10 +111,8 @@ def check_lean_table(tex: str, lean_src: str, audit_src: str) -> int:
 
 
 def check_typography(tex: str) -> None:
-    # Check author has no accent/tilde
     assert "Lluis Eriksson" in tex
     assert "Lluís" not in tex
-    # Check no forbidden dashes in non-comment lines (outside LaTeX page ranges in bibliography? No, forbid --, —, – everywhere in prose!)
     body_end = tex.find("\\begin{thebibliography}")
     body = tex[:body_end] if body_end != -1 else tex
     for lineno, line in enumerate(body.splitlines(), 1):
@@ -109,9 +137,10 @@ def main() -> int:
         audit_src = fh.read()
 
     n_rows = check_sample_table(tex, results)
+    n_polys = check_shifted_polys(tex)
     n_lean = check_lean_table(tex, lean_src, audit_src)
     check_typography(tex)
-    print(f"check_tex_parity: PASS (sample_rows={n_rows}, lean_decls={n_lean})")
+    print(f"check_tex_parity: PASS (sample_rows={n_rows}, shifted_polys={n_polys}, lean_decls={n_lean})")
     return 0
 
 

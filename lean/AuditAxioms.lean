@@ -29,3 +29,9 @@ import VinrootClassical
 #print axioms VinrootClassical.so_conj_bound_all_ge1
 #print axioms VinrootClassical.go_rhs_bound_all_ge2
 #print axioms VinrootClassical.go_conj_bound_all_ge2
+#print axioms VinrootClassical.even_v3_poly_eq
+#print axioms VinrootClassical.c_so_lt_one_plus_inv_q
+#print axioms VinrootClassical.so_lin_bound_all_ge1
+#print axioms VinrootClassical.go_n2_lin_bound
+#print axioms VinrootClassical.go_lin_bound_all_ge3
+#print axioms VinrootClassical.go_even_4l_bound_all_ge1

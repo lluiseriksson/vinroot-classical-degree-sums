@@ -74,6 +74,34 @@ def test_symbolic_analytic_identities():
     diff_go = sp.factor(sp.together((q + 1) ** 2 / q ** 2 - c_go))
     assert sp.simplify(diff_go - (q + 1) * (q ** 3 - 4 * q + 1) / (q ** 3 * (q ** 2 - 2))) == 0
 
+    # Shifted v = q - 3 identities for linear bounds and even q >= 3
+    v = sp.Symbol("v", nonnegative=True)
+    diff_ev_q3 = sp.factor(sp.together((q + 1) / q - c_even))
+    assert sp.expand(sp.numer(diff_ev_q3).subs(q, v + 3)) == v ** 4 + 11 * v ** 3 + 44 * v ** 2 + 72 * v + 34
+
+    diff_so_lin = sp.factor(sp.together((q + 1) / q - c_so))
+    assert sp.expand(sp.numer(diff_so_lin).subs(q, v + 3)) == v ** 5 + 13 * v ** 4 + 65 * v ** 3 + 152 * v ** 2 + 154 * v + 38
+
+    D = (q ** 2 - 2) * (q ** 2 + 1)
+    A = (q ** 4 + 1) / D
+    B = 2 * q ** 3 / D
+    c_go_n3 = (1 - 1 / q) * (A + B + q ** (-3) * A)
+    diff_go_n3 = sp.factor(sp.together((q + 1) / q - c_go_n3))
+    assert sp.expand(sp.numer(diff_go_n3).subs(q, v + 3)) == v ** 6 + 16 * v ** 5 + 103 * v ** 4 + 335 * v ** 3 + 558 * v ** 2 + 404 * v + 52
+
+    # n = 2 GO linear bound
+    r_minus_2 = (q - 1) * ((q ** 4 + q ** 2 + 2) + 2 * q * (q ** 2 + 1))
+    assert sp.expand(q ** 4 * (q + 1) - r_minus_2) == q ** 3 - q ** 2 + 2
+
+    # c_2(n, k) verification including (n, k) = (2, 1)
+    x = sp.Symbol("x")
+    s21 = sp.series(x ** (-1) * (x + 1), x, sp.oo, 4).removeO()
+    assert sp.simplify(s21 - (1 + 1 / x)) == 0
+    s31 = sp.series(x ** (-2) * (x ** 2 + x + 1), x, sp.oo, 4).removeO()
+    assert sp.simplify(s31 - (1 + 1 / x + 1 / x ** 2)) == 0
+    s42 = sp.series(x ** (-4) * (x ** 4 + x ** 3 + 2 * x ** 2 + x + 1), x, sp.oo, 3).removeO()
+    assert sp.simplify(s42 - (1 + 1 / x + 2 / x ** 2)) == 0
+
 
 def test_exact_second_order_asymptotics():
     """Verify exact asymptotic expansions for O_n and E_n as q -> infinity."""

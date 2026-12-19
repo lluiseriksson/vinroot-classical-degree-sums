@@ -230,8 +230,12 @@
       "formula": 10
     }
   ],
-  "poly_checks_q_range": [
+  "poly_checks_u_range": [
     2,
+    199
+  ],
+  "poly_checks_v_range": [
+    3,
     199
   ]
 }
