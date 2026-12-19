@@ -1,0 +1,31 @@
+import VinrootClassical
+
+#print axioms VinrootClassical.qbin_upper_bound_cleared
+#print axioms VinrootClassical.qbin_upper_bound
+#print axioms VinrootClassical.denom_lower_bound
+#print axioms VinrootClassical.geom_pow_sum_eq
+#print axioms VinrootClassical.tail_step4_bound
+#print axioms VinrootClassical.tail_step8_bound
+#print axioms VinrootClassical.so_poly_pos
+#print axioms VinrootClassical.even_poly_pos
+#print axioms VinrootClassical.go_poly_pos
+#print axioms VinrootClassical.c_even_lt_target
+#print axioms VinrootClassical.c_so_lt_target
+#print axioms VinrootClassical.c_go_lt_target
+#print axioms VinrootClassical.c_even_lt_one_plus_inv_q
+#print axioms VinrootClassical.so_sharp_le_conj
+#print axioms VinrootClassical.go_sharp_le_conj
+#print axioms VinrootClassical.so_n1_bound
+#print axioms VinrootClassical.go_n1_plus_bound
+#print axioms VinrootClassical.go_n1_minus_bound
+#print axioms VinrootClassical.gl_bound_all_n_q
+#print axioms VinrootClassical.u_bound_all_n_q
+#print axioms VinrootClassical.u_eq_iff_n1
+#print axioms VinrootClassical.gsp_bound_all_n_q
+#print axioms VinrootClassical.even_sum_even_bound
+#print axioms VinrootClassical.even_sum_odd_bound
+#print axioms VinrootClassical.so_4l_bound_all_ge1
+#print axioms VinrootClassical.odd_sum_bound_all_ge2
+#print axioms VinrootClassical.so_conj_bound_all_ge1
+#print axioms VinrootClassical.go_rhs_bound_all_ge2
+#print axioms VinrootClassical.go_conj_bound_all_ge2

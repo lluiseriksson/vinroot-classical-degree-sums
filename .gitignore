@@ -1,0 +1,8 @@
+lean/.lake/
+.pytest_cache/
+__pycache__/
+*.pyc
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/texput.log

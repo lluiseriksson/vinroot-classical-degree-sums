@@ -1,0 +1,237 @@
+{
+  "n_max": 15,
+  "all_q": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    11,
+    13,
+    16,
+    25,
+    27,
+    49,
+    101
+  ],
+  "odd_q": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    25,
+    27,
+    49,
+    101
+  ],
+  "qbinom_lemma": {
+    "checked": 1904,
+    "worst_non_trivial": {
+      "q": 2,
+      "n": 15,
+      "k": 7,
+      "ratio_num": 7540859480106603961931048583270885,
+      "ratio_den": 5192296858534827628530496329220096
+    }
+  },
+  "families": {
+    "GL": 210,
+    "U": 210,
+    "GSp": 150,
+    "SO_odd_q": 150,
+    "O_n_all_q": 210,
+    "GO_plus_rhs": 150,
+    "GO_minus_rhs": 150,
+    "SO_4l": 70
+  },
+  "sample_rows": [
+    {
+      "n": 1,
+      "q": 3,
+      "so_sum": 10,
+      "so_sharp_ub": 12,
+      "so_conj_ub": 12,
+      "go_plus_rhs": 8,
+      "go_minus_rhs": 12,
+      "go_sharp_ub": 16,
+      "go_conj_ub": 16
+    },
+    {
+      "n": 1,
+      "q": 5,
+      "so_sum": 26,
+      "so_sharp_ub": 30,
+      "so_conj_ub": 30,
+      "go_plus_rhs": 24,
+      "go_minus_rhs": 32,
+      "go_sharp_ub": 36,
+      "go_conj_ub": 36
+    },
+    {
+      "n": 2,
+      "q": 3,
+      "so_sum": 892,
+      "so_sharp_ub": 1296,
+      "so_conj_ub": 1296,
+      "go_plus_rhs": 280,
+      "go_minus_rhs": 304,
+      "go_sharp_ub": 432,
+      "go_conj_ub": 576
+    },
+    {
+      "n": 2,
+      "q": 5,
+      "so_sum": 16876,
+      "so_sharp_ub": 22500,
+      "so_conj_ub": 22500,
+      "go_plus_rhs": 3568,
+      "go_minus_rhs": 3648,
+      "go_sharp_ub": 4500,
+      "go_conj_ub": 5400
+    },
+    {
+      "n": 3,
+      "q": 3,
+      "so_sum": 664120,
+      "so_sharp_ub": 944784,
+      "so_conj_ub": 1259712,
+      "go_plus_rhs": 72544,
+      "go_minus_rhs": 75856,
+      "go_sharp_ub": 104976,
+      "go_conj_ub": 186624
+    },
+    {
+      "n": 3,
+      "q": 5,
+      "so_sum": 264484376,
+      "so_sharp_ub": 351562500,
+      "so_conj_ub": 421875000,
+      "go_plus_rhs": 11339808,
+      "go_minus_rhs": 11470208,
+      "go_sharp_ub": 14062500,
+      "go_conj_ub": 20250000
+    },
+    {
+      "n": 4,
+      "q": 3,
+      "so_sum": 4406780944,
+      "so_sharp_ub": 6198727824,
+      "so_conj_ub": 11019960576,
+      "go_plus_rhs": 164001568,
+      "go_minus_rhs": 165593920,
+      "go_sharp_ub": 229582512,
+      "go_conj_ub": 544195584
+    },
+    {
+      "n": 4,
+      "q": 5,
+      "so_sum": 103473643359376,
+      "so_sharp_ub": 137329101562500,
+      "so_conj_ub": 197753906250000,
+      "go_plus_rhs": 892684499008,
+      "go_minus_rhs": 893498251008,
+      "go_sharp_ub": 1098632812500,
+      "go_conj_ub": 1898437500000
+    }
+  ],
+  "matrix_enumeration": [
+    {
+      "group": "SO(3, F_3)",
+      "order": 24,
+      "involutions": 10,
+      "formula": 10
+    },
+    {
+      "group": "SO(3, F_5)",
+      "order": 120,
+      "involutions": 26,
+      "formula": 26
+    },
+    {
+      "group": "SO(3, F_7)",
+      "order": 336,
+      "involutions": 50,
+      "formula": 50
+    },
+    {
+      "group": "GO^{+,o}(2, F_3)",
+      "order": 4,
+      "abelian": true,
+      "degree_sum": 4
+    },
+    {
+      "group": "GO^{-,o}(2, F_3)",
+      "order": 8,
+      "abelian": true,
+      "degree_sum": 8
+    },
+    {
+      "group": "GO^{+,o}(2, F_5)",
+      "order": 16,
+      "abelian": true,
+      "degree_sum": 16
+    },
+    {
+      "group": "GO^{-,o}(2, F_5)",
+      "order": 24,
+      "abelian": true,
+      "degree_sum": 24
+    },
+    {
+      "group": "GO^{+,o}(2, F_7)",
+      "order": 36,
+      "abelian": true,
+      "degree_sum": 36
+    },
+    {
+      "group": "GO^{-,o}(2, F_7)",
+      "order": 48,
+      "abelian": true,
+      "degree_sum": 48
+    },
+    {
+      "group": "O^+(2, F_3)",
+      "order": 4,
+      "involutions": 4,
+      "formula": 4
+    },
+    {
+      "group": "O^-(2, F_3)",
+      "order": 8,
+      "involutions": 6,
+      "formula": 6
+    },
+    {
+      "group": "O^+(2, F_5)",
+      "order": 8,
+      "involutions": 6,
+      "formula": 6
+    },
+    {
+      "group": "O^-(2, F_5)",
+      "order": 12,
+      "involutions": 8,
+      "formula": 8
+    },
+    {
+      "group": "O^+(2, F_7)",
+      "order": 12,
+      "involutions": 8,
+      "formula": 8
+    },
+    {
+      "group": "O^-(2, F_7)",
+      "order": 16,
+      "involutions": 10,
+      "formula": 10
+    }
+  ],
+  "poly_checks_q_range": [
+    2,
+    199
+  ]
+}
